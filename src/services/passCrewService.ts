@@ -2,6 +2,8 @@ import { supabase } from '../lib/supabase';
 import type { CrewBenefit, CrewMembership, CrewMembershipRequest, CrewPlan, CrewPlanBenefit, CrewSaleQuote, CrewSettings, LoyaltyCampaignNotice, LoyaltyReward, LoyaltySummary, PurchaseHistoryItem } from '../types';
 
 const fail = (error: { message: string } | null) => { if (error) throw error; };
+const isExpiredFridayCopy = (name: string, description?: string | null) =>
+  /\b(?:PASS|Black)\s+Friday\b/i.test(`${name} ${description || ''}`);
 
 export const passCrewService = {
   async getActivePlans(): Promise<CrewPlan[]> { const { data, error } = await supabase.from('crew_plans').select('*').eq('is_active', true).order('sort_order'); fail(error); return (data || []) as CrewPlan[]; },
@@ -9,7 +11,10 @@ export const passCrewService = {
     let query = supabase.from('crew_plan_benefits').select('*, benefit:crew_benefit_definitions(*)').eq('is_active', true).order('priority', { ascending: false });
     if (planId) query = query.eq('plan_id', planId);
     const { data, error } = await query; fail(error);
-    return ((data || []) as CrewPlanBenefit[]).map(row => row.benefit).filter((item): item is CrewBenefit => Boolean(item?.is_active && item.is_public));
+    return ((data || []) as CrewPlanBenefit[])
+      .map(row => row.benefit)
+      .filter((item): item is CrewBenefit => Boolean(item?.is_active && item.is_public))
+      .filter(item => !isExpiredFridayCopy(item.name, item.description));
   },
   async getCrewSettings(): Promise<CrewSettings | null> {
     const { data, error } = await supabase.from('crew_settings').select('*').eq('id', 1).maybeSingle(); fail(error); if (!data) return null;
@@ -50,6 +55,8 @@ export const passCrewService = {
   async getPublicRewards(): Promise<LoyaltyReward[]> {
     const { data, error } = await supabase.from('loyalty_rewards').select('*').eq('is_active', true).eq('is_public', true).order('display_order');
     if (error) throw error;
-    return (data || []) as LoyaltyReward[];
+    return ((data || []) as LoyaltyReward[]).filter(
+      item => item.code !== 'DESCUENTO-10' && !isExpiredFridayCopy(item.name, item.description),
+    );
   },
 };

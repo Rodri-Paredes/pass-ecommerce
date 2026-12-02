@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
   ArrowRight,
-  BadgeCheck,
-  CalendarDays,
   Crown,
   Lock,
   PackageOpen,
@@ -15,7 +13,7 @@ import { passCrewService } from '../services/passCrewService';
 import { useCustomerAuthStore } from '../store/customerAuthStore';
 import type { LoyaltyReward, LoyaltySummary } from '../types';
 
-type PassFridayBenefit = {
+type CrewBenefit = {
   title: string;
   label: string;
   description: string;
@@ -23,15 +21,7 @@ type PassFridayBenefit = {
   icon: LucideIcon;
 };
 
-const passFridayBenefits: PassFridayBenefit[] = [
-  {
-    title: 'Black Friday habilitado',
-    label: 'CUENTA PASS GRATUITA',
-    description:
-      'Regístrate, acumula 300 puntos o más y accede a los precios especiales de PASS Friday.',
-    note: '300 puntos mínimo',
-    icon: BadgeCheck,
-  },
+const crewBenefits: CrewBenefit[] = [
   {
     title: 'Puntos x2',
     label: 'MEMBRESÍA PASS CREW',
@@ -47,14 +37,6 @@ const passFridayBenefits: PassFridayBenefit[] = [
       'Conoce y compra las nuevas colecciones antes de que se abran al resto.',
     note: 'Beneficio adicional',
     icon: PackageOpen,
-  },
-  {
-    title: 'Más días de PASS Friday',
-    label: 'MEMBRESÍA PASS CREW',
-    description:
-      'Tu acceso a la campaña se abre antes y se mantiene por más tiempo.',
-    note: 'Beneficio adicional',
-    icon: CalendarDays,
   },
   {
     title: 'Envío gratis',
@@ -90,15 +72,15 @@ export default function RewardsCatalogPage() {
         <header className="flex flex-col justify-between gap-10 border-b border-white/10 pb-12 sm:flex-row sm:items-end">
           <div className="max-w-3xl">
             <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.3em] text-[#f34a36]">
-              <Sparkles className="h-4 w-4" /> PASS Friday / Beneficios
+              <Sparkles className="h-4 w-4" /> PASS Crew / Beneficios
             </p>
             <h1 className="mt-6 text-[clamp(3.6rem,9vw,8rem)] font-black uppercase leading-[.8] tracking-[-.08em]">
               Tus puntos<br />
               <span className="text-white/35">abren más.</span>
             </h1>
             <p className="mt-8 max-w-xl text-sm leading-6 text-white/55 sm:text-base">
-              Crea tu cuenta PASS gratis y llega a 300 puntos para habilitar Black Friday. PASS
-              Crew es una suscripción aparte con ventajas adicionales.
+              Crea tu cuenta PASS para acumular puntos con tus compras. PASS Crew es una
+              suscripción pagada con ventajas adicionales.
             </p>
           </div>
 
@@ -114,24 +96,24 @@ export default function RewardsCatalogPage() {
           )}
         </header>
 
-        <section className="mt-16" aria-labelledby="pass-friday-benefits">
+        <section className="mt-16" aria-labelledby="crew-benefits">
           <div className="mb-8 flex items-end justify-between gap-6">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[.3em] text-[#f34a36]">
-                27.11 / Campaña especial
+                Membresía PASS Crew
               </p>
               <h2
-                id="pass-friday-benefits"
+                id="crew-benefits"
                 className="mt-3 text-3xl font-black uppercase tracking-[-.06em] sm:text-5xl"
               >
-                Tu acceso y tus extras.
+                Lo que suma Crew.
               </h2>
             </div>
-            <span className="hidden font-mono text-xs text-white/30 sm:block">{passFridayBenefits.length.toString().padStart(2, '0')} BENEFICIOS</span>
+            <span className="hidden font-mono text-xs text-white/30 sm:block">{crewBenefits.length.toString().padStart(2, '0')} BENEFICIOS</span>
           </div>
 
           <div className="grid border-y border-white/10 sm:grid-cols-2">
-            {passFridayBenefits.map((benefit, index) => {
+            {crewBenefits.map((benefit, index) => {
               const BenefitIcon = benefit.icon;
 
               return (
@@ -139,7 +121,7 @@ export default function RewardsCatalogPage() {
                   key={benefit.title}
                   className={`group relative min-h-64 overflow-hidden px-6 py-7 sm:px-8 sm:py-9 ${
                     index % 2 === 0 ? 'sm:border-r sm:border-white/10' : ''
-                  } ${index < passFridayBenefits.length - 1 ? 'border-b border-white/10' : ''}`}
+                  } ${index < crewBenefits.length - 1 ? 'border-b border-white/10' : ''}`}
                 >
                   <div className="absolute right-5 top-4 font-mono text-7xl font-black tracking-[-.12em] text-white/[.035] transition-colors group-hover:text-[#f34a36]/10">
                     0{index + 1}
@@ -214,10 +196,10 @@ export default function RewardsCatalogPage() {
             <p className="text-sm text-white/65">
               {isAuthenticated
                 ? 'Tu código PASS, celular o CI permite validar tus compras en caja.'
-                : 'Crea tu cuenta PASS ahora y deja listo tu código para la campaña.'}
+                : 'Crea tu cuenta PASS para comenzar a acumular puntos con tus compras.'}
             </p>
             <p className="mt-2 text-xs text-white/35">
-              Para habilitar PASS Friday necesitas una cuenta PASS y 300 puntos o más.
+              Tus puntos acumulados se muestran en tu cuenta PASS.
             </p>
           </div>
           <Link
@@ -229,7 +211,7 @@ export default function RewardsCatalogPage() {
         </section>
 
         <p className="mt-5 flex items-center gap-2 text-xs text-white/30">
-          <Crown className="h-3.5 w-3.5 text-champagne" /> PASS Crew es una suscripción pagada con beneficios adicionales al acceso Black Friday.
+          <Crown className="h-3.5 w-3.5 text-champagne" /> PASS Crew es una suscripción pagada con beneficios adicionales.
         </p>
       </div>
     </main>

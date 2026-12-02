@@ -30,10 +30,7 @@ import PassCrewRequestPage from './pages/PassCrewRequestPage';
 import PassCrewStatusPage from './pages/PassCrewStatusPage';
 import RewardsCatalogPage from './pages/RewardsCatalogPage';
 import FavoritesPage from './pages/FavoritesPage';
-import PassFridayPage from './pages/PassFridayPage';
 import { useCustomerAuthStore } from './store/customerAuthStore';
-import PassFridayCountdown from './components/pass-friday/PassFridayCountdown';
-import PassFridayWelcomeModal from './components/pass-friday/PassFridayWelcomeModal';
 
 function App() {
   const [showDiscountModal, setShowDiscountModal] = useState(false);
@@ -69,7 +66,6 @@ function App() {
         <Toast />
         <BranchSelectorModal />
         <PassCrewOverlay />
-        <PassFridayWelcomeModal />
         <DiscountModal
           isOpen={showDiscountModal}
           onClose={() => setShowDiscountModal(false)}
@@ -96,7 +92,7 @@ function App() {
               <Route path="/signup" element={<SignupPage />} />
               <Route path="/account" element={<ProtectedRoute><AccountPage /></ProtectedRoute>} />
               <Route path="/favorites" element={<FavoritesPage />} />
-              <Route path="/pass-friday" element={<PassFridayPage />} />
+              <Route path="/pass-friday" element={<Navigate replace to="/shop" />} />
               <Route path="/pass-crew" element={<PassCrewLandingPage />} />
               <Route path="/pass-crew/recompensas" element={<RewardsCatalogPage />} />
               <Route path="/pass-crew/join" element={<ProtectedRoute><PassCrewRequestPage /></ProtectedRoute>} />
@@ -105,7 +101,6 @@ function App() {
           </PageTransition>
         </main>
         <Footer />
-        <PassFridayCountdown />
         <Analytics />
       </div>
     </Router>
