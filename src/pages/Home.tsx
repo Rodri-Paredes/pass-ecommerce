@@ -5,6 +5,8 @@ import ProductCard from '../components/product/ProductCard';
 import { optimizeImageUrl } from '../lib/imageOptimizer';
 import { supabase } from '../lib/supabase';
 import { CATEGORIES, type Drop, type ProductWithVariants } from '../types';
+import { CHRISTMAS_MODE } from '../config/seasonalTheme';
+import { ChristmasEditionMark, ChristmasSectionStar } from '../components/seasonal/ChristmasDecorations';
 
 const HERO = 'https://nvkoustxdmrxhdrcozqz.supabase.co/storage/v1/object/public/drops-banners/IMG_9579.HEIC';
 const EDITORIAL = 'https://nvkoustxdmrxhdrcozqz.supabase.co/storage/v1/object/public/products/home.jpeg';
@@ -40,15 +42,25 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/5 to-black/10" />
         <div className="pass-container relative flex min-h-[calc(100svh-96px)] items-end pb-10 text-white sm:min-h-[calc(100svh-100px)] sm:pb-16">
           <div className="max-w-3xl">
-            <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.28em] sm:text-xs">New drop</p>
+            <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.28em] sm:text-xs">{CHRISTMAS_MODE ? <ChristmasEditionMark light /> : 'New drop'}</p>
             <h1 className="text-[clamp(3.5rem,11vw,9rem)] font-black uppercase leading-[0.78] tracking-[-0.075em]">Move<br />Different.</h1>
             <div className="mt-8 flex flex-wrap gap-3"><Link to={latestDrop ? `/drops/${latestDrop.id}` : '/drops'} className="inline-flex h-12 items-center gap-3 bg-white px-6 text-[10px] font-bold uppercase tracking-[0.18em] text-black hover:bg-black hover:text-white">Ver colección <ArrowRight className="h-4 w-4" /></Link><Link to="/shop" className="inline-flex h-12 items-center border border-white px-6 text-[10px] font-bold uppercase tracking-[0.18em] hover:bg-white hover:text-black">Shop all</Link></div>
           </div>
         </div>
       </section>
 
+      <section className={CHRISTMAS_MODE ? 'christmas-advent-banner' : 'bg-[#d6c7a2] text-black'}>
+        <Link to="/adviento" className="pass-container group flex min-h-40 flex-col justify-between gap-7 py-6 sm:min-h-48 sm:flex-row sm:items-end sm:py-8">
+          <div>
+            <p className="text-sm font-medium">{CHRISTMAS_MODE ? 'El calendario de PASS se está preparando ✳' : 'Diciembre en PASS'}</p>
+            <h2 className="mt-3 text-[clamp(2.3rem,6vw,5.5rem)] font-black uppercase leading-[.85] tracking-[-.075em]">24 puertas. Cero pistas.</h2>
+          </div>
+          <span className={`flex shrink-0 items-center gap-3 border-b pb-1 text-sm font-semibold ${CHRISTMAS_MODE ? 'border-white' : 'border-black'}`}>Ver adelanto <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" /></span>
+        </Link>
+      </section>
+
       <section className="pass-container py-16 sm:py-24">
-        <div className="mb-8 flex items-end justify-between border-b border-black pb-4"><div><p className="pass-kicker">Lo último</p><h2 className="pass-heading mt-2 text-3xl sm:text-5xl">New arrivals</h2></div><Link to="/shop?sort=newest" className="pass-link hidden text-[10px] font-bold uppercase tracking-[0.18em] sm:block">Ver todo →</Link></div>
+        <div className="mb-8 flex items-end justify-between border-b border-black pb-4"><div><p className="pass-kicker">Lo último</p><h2 className="pass-heading mt-2 text-3xl sm:text-5xl">New arrivals{CHRISTMAS_MODE && <ChristmasSectionStar />}</h2></div><Link to="/shop?sort=newest" className="pass-link hidden text-[10px] font-bold uppercase tracking-[0.18em] sm:block">Ver todo →</Link></div>
         <div className="grid grid-cols-2 gap-x-3 gap-y-10 md:grid-cols-4 md:gap-x-5">{newArrivals.map((product, index) => <ProductCard key={product.id} product={product} index={index} />)}</div>
         <Link to="/shop?sort=newest" className="mt-10 block border border-black py-4 text-center text-[10px] font-bold uppercase tracking-[0.18em] sm:hidden">Ver todo</Link>
       </section>
@@ -58,7 +70,7 @@ export default function Home() {
           <div className="mb-7 flex items-end justify-between border-b border-black pb-5 sm:mb-10 sm:pb-7">
             <div>
               <p className="pass-kicker">Colecciones</p>
-              <h2 className="mt-2 text-5xl font-black uppercase leading-none tracking-[-0.065em] sm:text-7xl">Shop.</h2>
+              <h2 className="mt-2 text-5xl font-black uppercase leading-none tracking-[-0.065em] sm:text-7xl">Shop.{CHRISTMAS_MODE && <ChristmasSectionStar />}</h2>
             </div>
             <Link to="/shop" className="group mb-1 inline-flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.18em]">Ver todo <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>
           </div>

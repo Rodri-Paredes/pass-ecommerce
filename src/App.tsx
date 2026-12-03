@@ -30,6 +30,10 @@ import PassCrewRequestPage from './pages/PassCrewRequestPage';
 import PassCrewStatusPage from './pages/PassCrewStatusPage';
 import RewardsCatalogPage from './pages/RewardsCatalogPage';
 import FavoritesPage from './pages/FavoritesPage';
+import AdventCalendarPage from './pages/AdventCalendarPage';
+import AdventTeaserPage from './pages/AdventTeaserPage';
+import { ADVENT_TEASER_MODE, CHRISTMAS_MODE } from './config/seasonalTheme';
+import { ChristmasAtmosphere } from './components/seasonal/ChristmasDecorations';
 import { useCustomerAuthStore } from './store/customerAuthStore';
 
 function App() {
@@ -62,6 +66,7 @@ function App() {
     <Router>
       <div className="min-h-screen overflow-x-hidden bg-white">
         <Header />
+        {CHRISTMAS_MODE && <ChristmasAtmosphere />}
         <Cart />
         <Toast />
         <BranchSelectorModal />
@@ -92,6 +97,7 @@ function App() {
               <Route path="/signup" element={<SignupPage />} />
               <Route path="/account" element={<ProtectedRoute><AccountPage /></ProtectedRoute>} />
               <Route path="/favorites" element={<FavoritesPage />} />
+              <Route path="/adviento" element={ADVENT_TEASER_MODE ? <AdventTeaserPage /> : <AdventCalendarPage />} />
               <Route path="/pass-friday" element={<Navigate replace to="/shop" />} />
               <Route path="/pass-crew" element={<PassCrewLandingPage />} />
               <Route path="/pass-crew/recompensas" element={<RewardsCatalogPage />} />

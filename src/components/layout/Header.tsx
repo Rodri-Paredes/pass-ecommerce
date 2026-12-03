@@ -9,6 +9,8 @@ import AnnouncementBar from './AnnouncementBar';
 import BranchSelectorModal from './BranchSelectorModal';
 import MobileNav from './MobileNav';
 import SearchBar from './SearchBar';
+import { CHRISTMAS_MODE } from '../../config/seasonalTheme';
+import { ChristmasLights, ChristmasLogoHat } from '../seasonal/ChristmasDecorations';
 
 export default function Header() {
   const location = useLocation();
@@ -46,10 +48,11 @@ export default function Header() {
             <Link className={`pass-link hidden text-[11px] font-semibold uppercase tracking-[0.15em] xl:block ${dark ? 'border-white/30 text-white/75' : ''}`} to="/shop?category=Hoodies">Hoodies</Link>
             <Link className={`pass-link hidden text-[11px] font-semibold uppercase tracking-[0.15em] xl:block ${dark ? 'border-white/30 text-white/75' : ''}`} to="/shop?category=Poleras">Poleras</Link>
             <Link className={`pass-link text-[11px] font-semibold uppercase tracking-[0.15em] ${dark ? 'border-white/30 text-white/75' : ''}`} to="/drops">Drops</Link>
+            <Link className={`pass-link text-[11px] font-semibold uppercase tracking-[0.15em] ${dark ? 'border-white/30 text-white/75' : ''}`} to="/adviento">Adviento</Link>
             <Link className="pass-link text-[11px] font-semibold uppercase tracking-[0.15em] text-champagne" to="/pass-crew">PASS Crew</Link>
           </nav>
           <button type="button" onClick={() => setMobileNavOpen(true)} className="justify-self-start p-2 lg:hidden" aria-label="Abrir menú"><Menu className="h-5 w-5" /></button>
-          <Link to="/" className="text-[24px] font-black leading-none tracking-[-0.07em] sm:text-[28px]" aria-label="PASS Clothing, inicio">PASS</Link>
+          <Link to="/" className="christmas-logo-link text-[24px] font-black leading-none tracking-[-0.07em] sm:text-[28px]" aria-label="PASS Clothing, inicio">PASS{CHRISTMAS_MODE && <ChristmasLogoHat />}</Link>
           <div className="flex items-center justify-end gap-0.5 sm:gap-2">
             <div className="relative hidden xl:block">
               <button type="button" onClick={() => setBranchMenuOpen((value) => !value)} className={`flex items-center gap-1.5 px-2 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] ${dark ? 'text-white/65 hover:text-white' : 'text-black/60 hover:text-black'}`}><MapPin className="h-3.5 w-3.5" /> {branchName}</button>
@@ -61,6 +64,7 @@ export default function Header() {
             <button type="button" onClick={openCart} className="relative p-2" aria-label={`Carrito, ${itemCount} productos`}><ShoppingBag className="h-5 w-5 stroke-[1.6]" />{itemCount > 0 && <span className="absolute right-0 top-0 flex h-4 min-w-4 items-center justify-center rounded-full bg-black px-1 text-[9px] font-bold text-white">{itemCount}</span>}</button>
           </div>
         </div>
+        {CHRISTMAS_MODE && <ChristmasLights />}
       </header>
       <MobileNav open={mobileNavOpen} onClose={() => setMobileNavOpen(false)} onBranchClick={() => setBranchModalOpen(true)} />
       <BranchSelectorModal isOpen={branchModalOpen} onClose={() => setBranchModalOpen(false)} />

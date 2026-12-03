@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+
+.advent-page{--ink:#211316;--paper:#f2eee9;--red:#c91834;--wine:#5b1325;--pine:#184b3c;background:var(--paper);color:var(--ink)}
+.advent-page button:focus-visible,.advent-page a:focus-visible{outline:3px solid #f0cb75;outline-offset:4px}
+.advent-feature,.advent-door{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.advent-hero{overflow:hidden;background:var(--wine);color:white}
+.advent-hero-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,.67fr);gap:clamp(28px,5vw,90px);min-height:690px;padding-top:44px;padding-bottom:75px}
+.advent-hero-copy{display:flex;flex-direction:column;align-items:flex-start}
+.advent-back{display:inline-flex;align-items:center;gap:10px;color:#eee0dd;font-size:13px;font-weight:600}
+.advent-back:hover{color:white}
+.advent-hero-main{margin-top:auto}
+.advent-meta{margin-bottom:20px;font-size:12px;font-weight:700;letter-spacing:.04em;color:#f0cb75}
+.advent-hero h1{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-size:clamp(5.4rem,10vw,10.5rem);font-weight:400;line-height:.9;letter-spacing:-.035em;white-space:nowrap}
+.advent-hero h1 span{color:#f0cb75}
+.advent-lead{max-width:490px;margin-top:28px;color:#eadbd8;font-size:16px;line-height:1.6}
+.advent-count{display:flex;align-items:center;gap:20px;width:min(100%,490px);margin-top:42px;padding-top:18px;border-top:1px solid #b46e79}
+.advent-count strong{font-family:Anton,Impact,sans-serif;font-size:68px;font-weight:400;line-height:1}
+.advent-count span{color:#e2c9c9;font-size:12px;line-height:1.55}
+.advent-feature{position:relative;align-self:end;display:block;width:100%;height:min(550px,50vw);min-height:450px;margin-right:14px;margin-bottom:14px;border:0;background:var(--pine);box-shadow:14px 14px 0 #2d0c17;text-align:left;isolation:isolate;perspective:1200px}
+.advent-feature-face{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:var(--red);color:white;transform-origin:left center;backface-visibility:hidden;transition:transform .43s cubic-bezier(.2,.7,.2,1)}
+.advent-feature-face:before{content:'';position:absolute;right:-28%;top:-25%;width:80%;aspect-ratio:1;border:clamp(28px,5vw,75px) solid rgba(255,255,255,.13);border-radius:50%}
+.advent-feature-face:after{content:'';position:absolute;left:49%;top:0;bottom:0;border-left:2px dashed rgba(255,255,255,.42)}
+.advent-feature.is-opening .advent-feature-face{transform:rotateY(-76deg)}
+.advent-feature-behind{position:absolute;z-index:1;inset:0;display:grid;place-items:center;background:var(--pine);color:var(--paper);font-family:Anton,Impact,sans-serif;font-size:clamp(3rem,5vw,6rem);line-height:.9;text-align:center}
+.advent-feature-top{z-index:1;display:flex;justify-content:space-between;gap:10px;padding:27px;font-size:12px;font-weight:800;letter-spacing:.03em}
+.advent-feature-number{z-index:1;align-self:center;padding-right:22px;font-family:Anton,Impact,sans-serif;font-size:clamp(15rem,28vw,32rem);line-height:.8;letter-spacing:-.09em;text-shadow:8px 8px 0 #8f1026}
+.advent-feature-bottom{z-index:1;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 27px;border-top:1px solid rgba(255,255,255,.48);font-size:14px;font-weight:800}
+.advent-feature:hover .advent-feature-face{background:#da2442}
+.advent-feature.is-revealed .advent-feature-face,.advent-feature.is-revealed:hover .advent-feature-face{background:var(--paper);color:var(--ink)}
+.advent-feature.is-revealed .advent-feature-face:before,.advent-feature.is-revealed .advent-feature-face:after{display:none}
+.advent-feature-reveal{z-index:1;display:flex;flex-direction:column;width:100%;height:100%;min-height:0}
+.advent-feature-reveal-top{display:flex;justify-content:space-between;gap:12px;padding:18px 22px;border-bottom:1px solid #c9c2b8;background:#f7f6f3;color:var(--ink);font-size:12px;font-weight:800}
+.advent-feature-reveal-image{display:block;flex:1;min-height:0;overflow:hidden;background:#f7f6f3}
+.advent-feature-reveal-image img{width:100%;height:100%;object-fit:cover;object-position:center 54%}
+.advent-feature-reveal-bottom{display:flex;flex-direction:column;gap:8px;padding:19px 22px 22px;border-top:2px solid var(--pine);background:#f7f6f3;color:var(--ink)}
+.advent-feature-reveal-bottom>span{font-size:14px;font-weight:800}
+.advent-feature-reveal-bottom strong{color:var(--pine);font-family:Anton,Impact,sans-serif;font-size:clamp(2.8rem,5vw,5rem);font-weight:400;line-height:1}
+.advent-hold-track{position:absolute;z-index:3;bottom:0;left:0;right:0;height:6px;background:rgba(255,255,255,.23);opacity:0}
+.advent-hold-track span{display:block;width:0;height:100%;background:#fff}
+.is-holding .advent-hold-track{opacity:1}
+.is-holding .advent-hold-track span{animation:advent-hold 1.1s linear forwards}
+@keyframes advent-hold{to{width:100%}}
+.advent-tape{overflow:hidden;padding:14px 18px;background:#f0cb75;color:var(--ink);font-family:Anton,Impact,sans-serif;font-size:clamp(1.35rem,2.5vw,2.3rem);line-height:1;white-space:nowrap;word-spacing:10px}
+.advent-calendar{padding-top:90px;padding-bottom:100px}
+.advent-calendar-heading{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:30px;padding-bottom:30px;border-bottom:2px solid var(--ink)}
+.advent-calendar-heading div>p{margin-bottom:14px;font-size:13px;font-weight:700}
+.advent-calendar-heading h2{font-family:Anton,Impact,sans-serif;font-size:clamp(3.8rem,6.8vw,7rem);font-weight:400;line-height:.95;letter-spacing:-.02em}
+.advent-calendar-heading>p{max-width:265px;font-size:13px;line-height:1.55}
+.advent-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.advent-door{position:relative;min-width:0;aspect-ratio:.9;border:1px solid #d0c2bc;background:#e8ded8;text-align:left;perspective:700px;isolation:isolate}
+.advent-door-face{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:15px;background:#e8ded8;color:var(--ink);transform-origin:left center;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.advent-door-face:after{content:'';position:absolute;right:0;bottom:0;border-style:solid;border-width:0 0 25px 25px;border-color:transparent transparent var(--paper) transparent;filter:drop-shadow(-2px -2px 0 rgba(0,0,0,.18))}
+.advent-door.is-unlocked .advent-door-face{background:var(--ink);color:#fff}
+.advent-door.is-today .advent-door-face{background:var(--red);color:white}
+.advent-door.is-opening .advent-door-face{transform:rotateY(-75deg)}
+.advent-door-behind{position:absolute;z-index:1;inset:0;display:grid;place-items:center;background:var(--pine);color:var(--paper);font-family:Anton,Impact,sans-serif;font-size:clamp(2.3rem,4vw,4rem)}
+.advent-door-top{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:12px;font-weight:700}
+.advent-door-number{font-family:Anton,Impact,sans-serif;font-size:clamp(4.5rem,8vw,9rem);line-height:.8;letter-spacing:-.06em}
+.advent-door.is-locked .advent-door-number{color:#9d8c87}
+.advent-door-bottom{font-size:12px;font-weight:700}
+.advent-door.is-unlocked:hover .advent-door-face{background:#3b292d}
+.advent-door.is-today:hover .advent-door-face{background:#da2442}
+.advent-door.is-locked:hover .advent-door-face{background:#f0e7e1}
+.advent-door.is-revealed{border-color:var(--pine)}
+.advent-door.is-revealed .advent-door-face,.advent-door.is-revealed:hover .advent-door-face{padding:0;background:#f7f6f3;color:var(--ink)}
+.advent-door.is-revealed .advent-door-face:after{display:none}
+.advent-door-reveal{display:flex;flex-direction:column;width:100%;height:100%;min-height:0}
+.advent-door-reveal-top{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:8px 10px;background:#f7f6f3;color:var(--ink);font-size:11px;font-weight:800}
+.advent-door-reveal-image{display:block;flex:1;min-height:0;overflow:hidden;background:#f7f6f3}
+.advent-door-reveal-image img{width:100%;height:100%;object-fit:cover;object-position:center 52%;transform:scale(1.15)}
+.advent-door-reveal-bottom{display:flex;flex-direction:column;gap:4px;padding:8px 10px 10px;border-top:2px solid var(--pine);background:#f7f6f3;color:var(--ink)}
+.advent-door-reveal-bottom strong{color:var(--pine);font-family:Anton,Impact,sans-serif;font-size:clamp(1.5rem,2.4vw,2.3rem);font-weight:400;line-height:1}
+.advent-door-reveal-bottom>span{overflow:hidden;font-size:11px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+.advent-preview-note{margin-top:25px;color:#66595a;font-size:12px;line-height:1.5}
+.advent-modal-backdrop{position:fixed;z-index:100;inset:0;display:grid;place-items:center;padding:22px;background:rgba(4,5,8,.85)}
+.advent-modal{position:relative;display:grid;grid-template-columns:.85fr 1fr;width:min(100%,880px);min-height:390px;max-height:calc(100dvh - 44px);overflow:auto;background:var(--paper);box-shadow:18px 18px 0 var(--pine);animation:advent-reveal .3s ease both}
+@keyframes advent-reveal{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+.advent-modal-number{display:grid;place-items:center;overflow:hidden;background:var(--red);color:white;font-family:Anton,Impact,sans-serif;font-size:clamp(12rem,24vw,20rem);line-height:1;letter-spacing:-.08em}
+.advent-modal-product{position:relative;display:grid;place-items:center;min-height:430px;overflow:hidden;background:#ddd4c9}
+.advent-modal-product:after{content:'';position:absolute;inset:0;border:12px solid rgba(91,19,37,.12);pointer-events:none}
+.advent-modal-product img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.advent-modal-product span{position:absolute;left:22px;top:22px;padding:7px 10px;background:var(--pine);color:#fff;font-size:11px;font-weight:800;letter-spacing:.06em}
+.advent-modal-copy{display:flex;flex-direction:column;align-items:flex-start;padding:65px 42px 38px}
+.advent-modal-copy>p:first-child{font-size:12px;font-weight:700}
+.advent-modal-copy h2{margin-top:42px;font-family:Anton,Impact,sans-serif;font-size:clamp(3.5rem,6vw,5.8rem);font-weight:400;line-height:.95}
+.advent-modal-copy>p:nth-of-type(2){max-width:310px;margin-top:18px;font-size:14px;line-height:1.55}
+.advent-modal-copy button{display:inline-flex;align-items:center;gap:9px;margin-top:auto;padding-top:24px;border-bottom:2px solid var(--ink);font-size:13px;font-weight:700}
+.advent-modal-offer{padding-top:48px;padding-bottom:35px}
+.advent-modal-offer h2{max-width:100%;margin-top:38px;font-size:clamp(3.3rem,5.5vw,5.4rem);overflow-wrap:anywhere}
+.advent-offer-stamp{display:flex;align-items:center;justify-content:space-between;gap:15px;width:100%;margin-top:26px;padding:16px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.advent-offer-stamp strong{color:var(--pine);font-family:Anton,Impact,sans-serif;font-size:clamp(2.5rem,4vw,4.2rem);font-weight:400;line-height:1}
+.advent-offer-stamp span{max-width:65px;font-size:11px;font-weight:800;line-height:1.2;text-align:right}
+.advent-modal-offer .advent-offer-prices{max-width:none;margin-top:17px;font-size:14px;font-weight:700;line-height:1.5}
+.advent-offer-prices span{color:#aa9a94}
+.advent-modal-offer .advent-offer-disclaimer{max-width:310px;margin-top:13px;color:#675a59;font-size:12px;line-height:1.5}
+.advent-offer-link{display:inline-flex;align-items:center;gap:9px;margin-top:auto;padding-top:28px;border-bottom:2px solid var(--ink);font-size:13px;font-weight:800}
+.advent-offer-link:hover{color:var(--pine);border-color:var(--pine)}
+.advent-modal-close{position:absolute;z-index:2;top:15px;right:15px;display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--ink);background:var(--paper)}
+.advent-page-teaser .advent-feature{cursor:default}
+.advent-page-teaser .advent-feature:hover .advent-feature-face{background:var(--red)}
+.advent-feature-teaser .advent-feature-number{font-size:clamp(18rem,31vw,34rem);transform:rotate(-8deg)}
+.advent-door-teaser{overflow:hidden;cursor:default}
+.advent-door-teaser:nth-child(4n+2) .advent-door-face{background:#e0d5d0}
+.advent-door-teaser:nth-child(4n+3) .advent-door-face{background:#d6c8c3}
+.advent-door-teaser:nth-child(4n+4) .advent-door-face{background:#ebe2dd}
+.advent-door-teaser .advent-door-number{color:#786b69}
+.advent-door-teaser .advent-door-bottom{color:#5b1325}
+.advent-door-seal{position:absolute;z-index:3;left:-20%;top:48%;display:block;width:140%;padding:5px 0;border-top:1px solid rgba(255,255,255,.27);border-bottom:1px solid rgba(255,255,255,.27);background:rgba(91,19,37,.9);color:#f3e8df;font-size:9px;font-weight:800;letter-spacing:.22em;text-align:center;transform:rotate(-24deg);pointer-events:none}
+.advent-door-teaser:nth-child(even) .advent-door-seal{top:56%;transform:rotate(24deg)}
+.advent-door-teaser:hover .advent-door-face{background:#eee4df}
+@media(max-width:1080px){.advent-hero-inner{grid-template-columns:minmax(0,1fr) minmax(260px,.75fr);min-height:560px}.advent-hero h1{font-size:clamp(4.5rem,9vw,7.5rem)}.advent-feature{height:460px;min-height:0}.advent-feature-number{font-size:clamp(13rem,27vw,23rem)}.advent-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.advent-hero-inner{display:flex;flex-direction:column;gap:28px;min-height:0;padding-top:28px;padding-bottom:42px}.advent-hero-main{margin-top:65px}.advent-hero h1{font-size:clamp(4.2rem,14vw,7rem)}.advent-lead{font-size:14px}.advent-count{margin-top:25px}.advent-feature{align-self:stretch;height:420px;margin-right:12px;margin-bottom:12px;box-shadow:12px 12px 0 #40434b}.advent-feature-number{font-size:clamp(15rem,55vw,27rem)}.advent-calendar{padding-top:65px;padding-bottom:75px}.advent-calendar-heading{display:block}.advent-calendar-heading>p{max-width:400px;margin-top:16px}.advent-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.advent-door-face{padding:12px}.advent-door-number{font-size:clamp(4rem,16vw,7rem)}}
+@media(max-width:700px){.advent-modal{display:block;max-width:520px;box-shadow:10px 10px 0 var(--pine)}.advent-modal-product{height:300px;min-height:0}.advent-modal-number{height:190px;font-size:12rem}.advent-modal-copy{min-height:250px;padding:28px}.advent-modal-copy h2{margin-top:20px}.advent-modal-copy button{margin-top:22px}.advent-modal-offer{min-height:0}.advent-modal-offer h2{font-size:clamp(3rem,10vw,4.5rem)}.advent-offer-link{margin-top:15px}}
+@media(max-width:430px){.advent-hero h1{font-size:clamp(3.55rem,13.6vw,4.2rem)}.advent-feature{height:350px}.advent-feature-number{font-size:clamp(12.5rem,57vw,17rem)}.advent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.advent-door{min-height:145px}.advent-door-number{font-size:clamp(5rem,25vw,7rem)}.advent-modal{max-height:calc(100dvh - 55px)}.advent-modal-product{height:270px}.advent-modal-number{height:165px}.advent-modal-offer h2{font-size:clamp(2.8rem,11vw,3.8rem)}.advent-offer-stamp{display:block}.advent-offer-stamp strong{font-size:2.8rem;white-space:nowrap}.advent-offer-stamp span{display:block;max-width:none;margin-top:5px;font-size:10px;text-align:left}}
+@media(prefers-reduced-motion:reduce){.advent-feature-face,.advent-door-face{transition:none}.advent-modal{animation:none}.is-holding .advent-hold-track span{animation:none;width:100%}}

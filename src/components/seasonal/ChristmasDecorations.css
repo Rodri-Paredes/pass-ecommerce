@@ -1,0 +1,43 @@
+.christmas-atmosphere{position:fixed;z-index:35;inset:0;overflow:hidden;pointer-events:none;contain:strict}
+.christmas-snowfall{position:absolute;inset:0}
+.christmas-flake{position:absolute;top:-12px;left:var(--flake-left);width:var(--flake-size);height:var(--flake-size);border-radius:50%;background:#fff;opacity:var(--flake-opacity);box-shadow:0 0 0 .5px rgba(91,19,37,.25),0 0 5px rgba(255,255,255,.5);animation:christmas-snow var(--flake-duration) linear var(--flake-delay) infinite;will-change:transform}
+@keyframes christmas-snow{to{transform:translate3d(var(--flake-drift),110vh,0)}}
+.christmas-side-star{position:absolute;width:22px;height:22px;color:#e8c67d;filter:drop-shadow(0 0 6px rgba(232,198,125,.35));animation:christmas-twinkle 5s ease-in-out infinite}
+.christmas-side-star-one{top:24%;right:3%;animation-delay:-2s}
+.christmas-side-star-two{bottom:12%;left:2%;width:18px;height:18px;animation-delay:-4s}
+@keyframes christmas-twinkle{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:.8;transform:scale(1)}}
+.christmas-light-strand{position:absolute;z-index:2;left:0;right:0;bottom:-21px;height:28px;pointer-events:none;overflow:visible}
+.christmas-light-cable{position:absolute;inset:0;width:100%;height:28px;overflow:visible}
+.christmas-light-cable path{fill:none;stroke:#334439;stroke-width:2.2;vector-effect:non-scaling-stroke}
+.christmas-bulb{position:absolute;width:8px;height:12px;border-radius:45% 45% 55% 55%;transform:translateX(-50%);background:#eecb82;box-shadow:0 0 5px 2px rgba(245,205,132,.45),0 0 14px 5px rgba(245,205,132,.2);animation:christmas-glow 4.6s ease-in-out infinite}
+.christmas-bulb:before{content:'';position:absolute;top:-3px;left:2px;width:4px;height:4px;border-radius:1px;background:#52614f}
+.christmas-bulb-1{background:#bb2438;box-shadow:0 0 5px 2px rgba(198,43,63,.5),0 0 14px 5px rgba(198,43,63,.25)}
+.christmas-bulb-2{background:#75a578;box-shadow:0 0 5px 2px rgba(115,166,117,.45),0 0 14px 5px rgba(115,166,117,.2)}
+@keyframes christmas-glow{0%,100%{opacity:.48;filter:brightness(.75)}48%,65%{opacity:1;filter:brightness(1.35)}}
+.christmas-end-star{position:absolute;top:1px;color:#c49a5c;font-size:18px;line-height:1;filter:drop-shadow(0 0 4px rgba(232,198,125,.5))}
+.christmas-end-star-left{left:6px}.christmas-end-star-right{right:6px}
+.christmas-edition-mark{display:inline-flex;align-items:center;gap:9px;color:#a71c2d;font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.christmas-edition-mark-light{color:#f4d3bb;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.christmas-edition-mark svg{flex:none;animation:christmas-twinkle 5s ease-in-out infinite}
+.christmas-logo-link{position:relative;isolation:isolate;display:inline-block;justify-self:center;white-space:nowrap}
+.christmas-logo-hat{position:absolute;z-index:1;top:-19px;right:-12px;width:35px;height:31px;transform:rotate(12deg);pointer-events:none;overflow:visible;filter:drop-shadow(0 2px 1px rgba(0,0,0,.16))}
+.christmas-section-star{display:inline-block;margin-left:8px;color:#bb2335;vertical-align:middle;animation:christmas-twinkle 5s ease-in-out infinite}
+.christmas-advent-banner{position:relative;overflow:hidden;background:#af1d32;color:#fff}
+.christmas-advent-banner:before{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(135deg,transparent 0,transparent 34px,rgba(255,255,255,.035) 34px,rgba(255,255,255,.035) 36px)}
+.christmas-advent-banner:after{content:'✳';position:absolute;right:10%;top:-48%;font-size:250px;line-height:1;color:rgba(255,255,255,.09);pointer-events:none}
+.christmas-advent-banner>a{position:relative;z-index:1}
+.christmas-footer-detail{position:relative;overflow:hidden;background:#571524;color:#f4eee8}
+.christmas-footer-inner{display:flex;align-items:center;gap:32px;min-height:155px;padding-top:25px;padding-bottom:25px}
+.christmas-footer-trees{display:flex;align-items:end;gap:2px;color:#9eb08c}
+.christmas-footer-trees svg{width:30px;height:43px;stroke-width:1.2;filter:drop-shadow(0 0 5px rgba(223,192,130,.45));animation:christmas-tree-glow 7s ease-in-out infinite}
+.christmas-footer-trees svg:nth-child(3){animation-delay:-3s}
+@keyframes christmas-tree-glow{0%,100%{filter:drop-shadow(0 0 3px rgba(223,192,130,.25))}50%{filter:drop-shadow(0 0 9px rgba(223,192,130,.7))}}
+.christmas-footer-trees svg:nth-child(2){width:42px;height:63px;color:#d9be89}
+.christmas-footer-inner>div:nth-child(2){display:flex;flex-direction:column;gap:5px}
+.christmas-footer-inner>div:nth-child(2) span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#d6b9ae}
+.christmas-footer-inner>div:nth-child(2) strong{font-size:clamp(1.7rem,4vw,3.5rem);font-weight:900;line-height:.95;letter-spacing:-.05em}
+.christmas-footer-inner>a{display:inline-flex;align-items:center;gap:9px;margin-left:auto;padding-bottom:5px;border-bottom:1px solid currentColor;white-space:nowrap;font-size:13px;font-weight:700}
+.christmas-footer-inner>a:hover{color:#e9c57c}
+.christmas-footer-snowflake{position:absolute;right:2%;bottom:-10px;color:rgba(255,255,255,.2)}
+@media(max-width:700px){.christmas-flake:nth-child(n+13){display:none}.christmas-side-star{display:none}.christmas-bulb:nth-of-type(even){display:none}.christmas-logo-hat{top:-16px;right:-11px;width:31px;height:28px}.christmas-footer-inner{min-height:0;flex-wrap:wrap;gap:15px;padding-top:24px;padding-bottom:28px}.christmas-footer-trees svg{width:23px;height:32px}.christmas-footer-trees svg:nth-child(2){width:31px;height:46px}.christmas-footer-inner>div:nth-child(2) strong{font-size:1.5rem}.christmas-footer-inner>a{width:100%;margin-left:0}.christmas-footer-snowflake{display:none}}
+@media(prefers-reduced-motion:reduce){.christmas-flake{display:none}.christmas-bulb,.christmas-side-star,.christmas-edition-mark svg,.christmas-section-star,.christmas-footer-trees svg{animation:none}.christmas-bulb{opacity:.8}}
