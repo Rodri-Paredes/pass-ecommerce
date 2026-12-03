@@ -27,7 +27,7 @@ export default function AdventTeaserPage() {
             <span className="advent-feature-behind">PASS<br />DICIEMBRE</span>
           </div>
         </div>
-        <div className="advent-tape" aria-hidden="true">PASS DICIEMBRE &nbsp;✳&nbsp; 24 PUERTAS &nbsp;✳&nbsp; SIN SPOILERS &nbsp;✳&nbsp; PASS DICIEMBRE &nbsp;✳&nbsp; 24 PUERTAS &nbsp;✳&nbsp; SIN SPOILERS</div>
+        <div className="advent-tape" aria-hidden="true">PASS DICIEMBRE &nbsp;—&nbsp; 24 PUERTAS &nbsp;—&nbsp; SIN SPOILERS &nbsp;—&nbsp; PASS DICIEMBRE &nbsp;—&nbsp; 24 PUERTAS &nbsp;—&nbsp; SIN SPOILERS</div>
       </section>
 
       <section className="advent-calendar pass-container" aria-labelledby="advent-calendar-title">

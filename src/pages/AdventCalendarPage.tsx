@@ -212,7 +212,7 @@ export default function AdventCalendarPage() {
             <span className="advent-feature-behind" aria-hidden="true">PASS<br />DICIEMBRE</span>
           </button>
         </div>
-        <div className="advent-tape" aria-hidden="true">PASS DICIEMBRE &nbsp;✳&nbsp; 24 PUERTAS &nbsp;✳&nbsp; UNA POR DÍA &nbsp;✳&nbsp; PASS DICIEMBRE &nbsp;✳&nbsp; 24 PUERTAS &nbsp;✳&nbsp; UNA POR DÍA</div>
+        <div className="advent-tape" aria-hidden="true">PASS DICIEMBRE &nbsp;—&nbsp; 24 PUERTAS &nbsp;—&nbsp; UNA POR DÍA &nbsp;—&nbsp; PASS DICIEMBRE &nbsp;—&nbsp; 24 PUERTAS &nbsp;—&nbsp; UNA POR DÍA</div>
       </section>
 
       <section className="advent-calendar pass-container" aria-labelledby="advent-calendar-title">

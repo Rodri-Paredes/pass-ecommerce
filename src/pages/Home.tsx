@@ -52,7 +52,7 @@ export default function Home() {
       <section className={CHRISTMAS_MODE ? 'christmas-advent-banner' : 'bg-[#d6c7a2] text-black'}>
         <Link to="/adviento" className="pass-container group flex min-h-40 flex-col justify-between gap-7 py-6 sm:min-h-48 sm:flex-row sm:items-end sm:py-8">
           <div>
-            <p className="text-sm font-medium">{CHRISTMAS_MODE ? 'El calendario de PASS se está preparando ✳' : 'Diciembre en PASS'}</p>
+            <p className="text-sm font-medium">{CHRISTMAS_MODE ? 'El calendario de PASS se está preparando' : 'Diciembre en PASS'}</p>
             <h2 className="mt-3 text-[clamp(2.3rem,6vw,5.5rem)] font-black uppercase leading-[.85] tracking-[-.075em]">24 puertas. Cero pistas.</h2>
           </div>
           <span className={`flex shrink-0 items-center gap-3 border-b pb-1 text-sm font-semibold ${CHRISTMAS_MODE ? 'border-white' : 'border-black'}`}>Ver adelanto <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" /></span>
