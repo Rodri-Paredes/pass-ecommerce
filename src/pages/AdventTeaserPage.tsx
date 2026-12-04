@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, LockKeyhole } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import './AdventCalendarPage.css';
@@ -28,22 +28,38 @@ function getAdventDay() {
 export default function AdventTeaserPage() {
   const [adventDay, setAdventDay] = useState(getAdventDay);
   const [dayFourOpened, setDayFourOpened] = useState(wasDayFourOpened);
+  const [dayFourSpinning, setDayFourSpinning] = useState(false);
+  const revealTimer = useRef<number | null>(null);
   useEffect(() => {
     const timer = window.setInterval(() => setAdventDay(getAdventDay()), 30_000);
-    return () => window.clearInterval(timer);
+    return () => {
+      window.clearInterval(timer);
+      if (revealTimer.current !== null) window.clearTimeout(revealTimer.current);
+    };
   }, []);
   const doublePointsToday = adventDay === 4;
   const dayFourAvailable = adventDay >= 4;
   const doublePointsRevealed = dayFourAvailable && dayFourOpened;
 
-  function openDayFour() {
-    if (!dayFourAvailable || dayFourOpened) return;
+  function revealDayFour() {
     setDayFourOpened(true);
+    setDayFourSpinning(false);
+    revealTimer.current = null;
     try {
       window.localStorage.setItem(OPENED_DAY_FOUR_KEY, 'true');
     } catch {
       // La puerta sigue funcionando aunque el navegador no permita guardar el estado.
     }
+  }
+
+  function openDayFour() {
+    if (!dayFourAvailable || dayFourOpened || dayFourSpinning) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      revealDayFour();
+      return;
+    }
+    setDayFourSpinning(true);
+    revealTimer.current = window.setTimeout(revealDayFour, 1050);
   }
 
   return (
@@ -76,11 +92,11 @@ export default function AdventTeaserPage() {
               )}
             </div>
           </div>
-          <button type="button" className={`advent-feature advent-feature-teaser ${dayFourAvailable ? 'advent-feature-available' : ''} ${doublePointsRevealed ? 'advent-feature-double is-opening' : ''}`} onClick={openDayFour} disabled={!dayFourAvailable || doublePointsRevealed} aria-label={doublePointsRevealed ? 'Puerta 04 abierta: puntos x2' : dayFourAvailable ? 'Abrir puerta 04 de Adviento' : 'Puerta 04 todavía cerrada'}>
+          <button type="button" className={`advent-feature advent-feature-teaser ${dayFourAvailable ? 'advent-feature-available' : ''} ${dayFourSpinning ? 'is-spinning' : ''} ${doublePointsRevealed ? 'advent-feature-double is-opening' : ''}`} onClick={openDayFour} disabled={!dayFourAvailable || dayFourSpinning || doublePointsRevealed} aria-label={dayFourSpinning ? 'Abriendo puerta 04 de Adviento' : doublePointsRevealed ? 'Puerta 04 abierta: puntos x2' : dayFourAvailable ? 'Abrir puerta 04 de Adviento' : 'Puerta 04 todavía cerrada'}>
             <span className="advent-feature-face">
               <span className="advent-feature-top">PASS / DICIEMBRE <span>2026</span></span>
               <span className="advent-feature-number">{dayFourAvailable ? '04' : '?'}</span>
-              <span className="advent-feature-bottom"><span>{dayFourAvailable ? doublePointsRevealed ? 'PUERTA ABIERTA' : 'TOCA PARA ABRIR' : 'NO ABRIR TODAVÍA'}</span>{dayFourAvailable ? <ArrowUpRight size={22} /> : <LockKeyhole size={22} />}</span>
+              <span className="advent-feature-bottom"><span>{dayFourAvailable ? doublePointsRevealed ? 'PUERTA ABIERTA' : dayFourSpinning ? 'ABRIENDO...' : 'TOCA PARA ABRIR' : 'NO ABRIR TODAVÍA'}</span>{dayFourAvailable ? <ArrowUpRight size={22} /> : <LockKeyhole size={22} />}</span>
             </span>
             <span className="advent-feature-behind">{doublePointsRevealed ? <><strong>x2</strong><small>{doublePointsToday ? 'PUNTOS HOY' : '04 DIC / FINALIZÓ'}</small></> : <>PASS<br />DICIEMBRE</>}</span>
           </button>
@@ -100,13 +116,13 @@ export default function AdventTeaserPage() {
               <span className="advent-door-face">
                 <span className="advent-door-top">Dic {String(day).padStart(2, '0')}{isDayFour ? <ArrowUpRight size={15} /> : <LockKeyhole size={15} />}</span>
                 <span className="advent-door-number">{isDayFour && doublePointsRevealed ? 'x2' : String(day).padStart(2, '0')}</span>
-                <span className="advent-door-bottom">{isDayFour ? doublePointsRevealed ? doublePointsToday ? 'Puntos dobles hoy' : 'Finalizó' : 'Toca para abrir' : 'Sellada'}</span>
+                <span className="advent-door-bottom">{isDayFour ? doublePointsRevealed ? doublePointsToday ? 'Puntos dobles hoy' : 'Finalizó' : dayFourSpinning ? 'Abriendo...' : 'Toca para abrir' : 'Sellada'}</span>
               </span>
               {!isDayFour && <span className="advent-door-seal" aria-hidden="true">PASS / NO ABRIR</span>}
             </>;
-            const className = `advent-door advent-door-teaser ${isDayFour ? 'advent-door-active' : ''} ${isDayFour && doublePointsRevealed ? 'advent-door-double' : ''}`;
+            const className = `advent-door advent-door-teaser ${isDayFour ? 'advent-door-active' : ''} ${isDayFour && dayFourSpinning ? 'is-spinning' : ''} ${isDayFour && doublePointsRevealed ? 'advent-door-double' : ''}`;
             return isDayFour ? (
-              <button key={day} type="button" className={className} onClick={openDayFour} disabled={doublePointsRevealed} aria-label={doublePointsRevealed ? `Puerta 4, puntos x2 ${doublePointsToday ? 'hoy' : 'finalizados'}` : 'Abrir puerta 4 de Adviento'}>{face}</button>
+              <button key={day} type="button" className={className} onClick={openDayFour} disabled={dayFourSpinning || doublePointsRevealed} aria-label={dayFourSpinning ? 'Abriendo puerta 4 de Adviento' : doublePointsRevealed ? `Puerta 4, puntos x2 ${doublePointsToday ? 'hoy' : 'finalizados'}` : 'Abrir puerta 4 de Adviento'}>{face}</button>
             ) : (
               <div key={day} className={className} aria-label={`Puerta ${day}, sellada`}>{face}</div>
             );
