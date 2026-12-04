@@ -24,7 +24,7 @@ type CrewBenefit = {
 const crewBenefits: CrewBenefit[] = [
   {
     title: 'Puntos x2',
-    label: 'MEMBRESÍA PASS CREW',
+    label: 'PASS CREW / PRÓXIMAMENTE',
     description:
       'Tus compras acumulan el doble de puntos mientras tu membresía esté activa.',
     note: 'Beneficio adicional',
@@ -32,7 +32,7 @@ const crewBenefits: CrewBenefit[] = [
   },
   {
     title: 'Drops antes que todos',
-    label: 'MEMBRESÍA PASS CREW',
+    label: 'PASS CREW / PRÓXIMAMENTE',
     description:
       'Conoce y compra las nuevas colecciones antes de que se abran al resto.',
     note: 'Beneficio adicional',
@@ -40,12 +40,19 @@ const crewBenefits: CrewBenefit[] = [
   },
   {
     title: 'Envío gratis',
-    label: 'MEMBRESÍA PASS CREW',
+    label: 'PASS CREW / PRÓXIMAMENTE',
     description:
       'Recibe tus pedidos sin costo de envío dentro de Bolivia.',
     note: 'Beneficio adicional',
     icon: Truck,
   },
+];
+
+// Metas orientativas: no son recompensas activas ni se descuentan puntos.
+const draftProductGoals = [
+  { category: 'Polera seleccionada', points: 2500, number: '01' },
+  { category: 'Pantalón seleccionado', points: 4500, number: '02' },
+  { category: 'Hoodie seleccionado', points: 7000, number: '03' },
 ];
 
 export default function RewardsCatalogPage() {
@@ -72,15 +79,15 @@ export default function RewardsCatalogPage() {
         <header className="flex flex-col justify-between gap-10 border-b border-white/10 pb-12 sm:flex-row sm:items-end">
           <div className="max-w-3xl">
             <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.3em] text-[#f34a36]">
-              <Sparkles className="h-4 w-4" /> PASS Crew / Beneficios
+              <Sparkles className="h-4 w-4" /> PASS / Puntos y beneficios
             </p>
             <h1 className="mt-6 text-[clamp(3.6rem,9vw,8rem)] font-black uppercase leading-[.8] tracking-[-.08em]">
               Tus puntos<br />
               <span className="text-white/35">abren más.</span>
             </h1>
             <p className="mt-8 max-w-xl text-sm leading-6 text-white/55 sm:text-base">
-              Crea tu cuenta PASS para acumular puntos con tus compras. PASS Crew es una
-              suscripción pagada con ventajas adicionales.
+              Crea tu cuenta PASS para acumular puntos con tus compras. PASS Crew será una
+              suscripción pagada con ventajas adicionales; todavía no está disponible.
             </p>
           </div>
 
@@ -96,11 +103,37 @@ export default function RewardsCatalogPage() {
           )}
         </header>
 
-        <section className="mt-16" aria-labelledby="crew-benefits">
+        <section className="mt-16" aria-labelledby="product-goals">
+          <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[.3em] text-champagne">Propuesta / Próximamente</p>
+              <h2 id="product-goals" className="mt-3 text-3xl font-black uppercase tracking-[-.06em] sm:text-5xl">Prendas por puntos.</h2>
+            </div>
+            <p className="max-w-sm text-xs leading-5 text-white/50">Metas en preparación. No hay canjes activos: modelos, tallas, stock y reglas se anunciarán antes de abrirlos.</p>
+          </div>
+          <div className="grid border-y border-white/10 md:grid-cols-3">
+            {draftProductGoals.map((goal) => (
+              <article key={goal.number} className="relative flex min-h-56 flex-col justify-between border-b border-white/10 px-5 py-6 last:border-b-0 md:border-b-0 md:border-r md:border-white/10 md:last:border-r-0 sm:px-7">
+                <div className="flex items-start justify-between gap-4">
+                  <span className="font-mono text-[11px] text-champagne">{goal.number} / META</span>
+                  <Lock className="h-4 w-4 text-white/35" strokeWidth={1.5} aria-hidden="true" />
+                </div>
+                <div>
+                  <p className="font-mono text-5xl font-bold tracking-[-.08em] sm:text-6xl">{goal.points.toLocaleString('es-BO')}<span className="ml-2 text-sm tracking-normal text-white/45">PTS</span></p>
+                  <h3 className="mt-3 text-base font-semibold">{goal.category}</h3>
+                  <p className="mt-2 text-[11px] uppercase tracking-[.14em] text-white/35">Canje aún no disponible</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="mt-4 text-xs leading-5 text-white/40">Estas metas son orientativas y pueden cambiar. Los puntos se ganan con compras, pero no equivalen a bolivianos al canjear.</p>
+        </section>
+
+        <section className="mt-20" aria-labelledby="crew-benefits">
           <div className="mb-8 flex items-end justify-between gap-6">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[.3em] text-[#f34a36]">
-                Membresía PASS Crew
+                PASS Crew / Próximamente
               </p>
               <h2
                 id="crew-benefits"
@@ -156,7 +189,7 @@ export default function RewardsCatalogPage() {
                   id="points-rewards"
                   className="mt-3 text-3xl font-black uppercase tracking-[-.06em] sm:text-5xl"
                 >
-                  Canjea tus puntos.
+                  Recompensas en preparación.
                 </h2>
               </div>
               <span className="font-mono text-xs text-white/30">
@@ -211,7 +244,7 @@ export default function RewardsCatalogPage() {
         </section>
 
         <p className="mt-5 flex items-center gap-2 text-xs text-white/30">
-          <Crown className="h-3.5 w-3.5 text-champagne" /> PASS Crew es una suscripción pagada con beneficios adicionales.
+          <Crown className="h-3.5 w-3.5 text-champagne" /> PASS Crew aún no está disponible; sus beneficios se anunciarán aparte.
         </p>
       </div>
     </main>

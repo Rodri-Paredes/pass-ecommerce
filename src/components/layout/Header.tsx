@@ -48,7 +48,17 @@ export default function Header() {
             <Link className={`pass-link hidden text-[11px] font-semibold uppercase tracking-[0.15em] xl:block ${dark ? 'border-white/30 text-white/75' : ''}`} to="/shop?category=Hoodies">Hoodies</Link>
             <Link className={`pass-link hidden text-[11px] font-semibold uppercase tracking-[0.15em] xl:block ${dark ? 'border-white/30 text-white/75' : ''}`} to="/shop?category=Poleras">Poleras</Link>
             <Link className={`pass-link text-[11px] font-semibold uppercase tracking-[0.15em] ${dark ? 'border-white/30 text-white/75' : ''}`} to="/drops">Drops</Link>
-            <Link className={`pass-link text-[11px] font-semibold uppercase tracking-[0.15em] ${dark ? 'border-white/30 text-white/75' : ''}`} to="/adviento">Adviento</Link>
+            {CHRISTMAS_MODE && (
+              <Link
+                className="group inline-flex min-h-9 items-center overflow-hidden bg-[#5b1325] text-white transition-colors hover:bg-[#8f1830] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c91834]"
+                to="/adviento"
+                aria-label="Calendario de Adviento PASS, 24 puertas"
+                aria-current={location.pathname === '/adviento' ? 'page' : undefined}
+              >
+                <span className="grid h-9 w-9 place-items-center border-r border-white/25 font-mono text-[11px] font-bold">24</span>
+                <span className="px-3 text-[11px] font-extrabold uppercase tracking-[0.11em]">Adviento</span>
+              </Link>
+            )}
             <Link className="pass-link text-[11px] font-semibold uppercase tracking-[0.15em] text-champagne" to="/pass-crew">PASS Crew</Link>
           </nav>
           <button type="button" onClick={() => setMobileNavOpen(true)} className="justify-self-start p-2 lg:hidden" aria-label="Abrir menú"><Menu className="h-5 w-5" /></button>
