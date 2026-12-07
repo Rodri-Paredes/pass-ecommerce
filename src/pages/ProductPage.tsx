@@ -14,6 +14,7 @@ import type { ProductVariant, ProductWithVariants } from '../types';
 import { useCustomerAuthStore } from '../store/customerAuthStore';
 import { passCrewService } from '../services/passCrewService';
 import type { CrewSaleQuote } from '../types';
+import { effectiveDiscountPercent, useAfterHoursPromo } from '../lib/adventAfterHours';
 
 const RECENTLY_VIEWED_KEY = 'pass-recently-viewed-products';
 
@@ -37,7 +38,8 @@ export default function ProductPage() {
   const [guideOpen, setGuideOpen] = useState(false);
   const [crewQuote, setCrewQuote] = useState<CrewSaleQuote | null>(null);
   const { addItem, openCart } = useCartStore();
-  const discount = useDiscountStore((state) => id ? state.activeDiscountsMap.get(id) : undefined);
+  const catalogDiscount = useDiscountStore((state) => id ? state.activeDiscountsMap.get(id) : undefined);
+  const afterHoursUnlocked = useAfterHoursPromo();
   const loadDiscounts = useDiscountStore((state) => state.loadActiveDiscountsMap);
   const { isFavorite, toggleFavorite, productIds: favoriteProductIds } = useFavoriteStore();
   const customer = useCustomerAuthStore((state) => state.customer);
@@ -90,7 +92,9 @@ export default function ProductPage() {
       favoriteProductIds,
     });
   }, [product, recommendationPool, preferenceSignals, favoriteProductIds, recentProductIds]);
-  const finalPrice = product ? product.price * (discount ? 1 - discount.percentage / 100 : 1) : 0;
+  const discountPercent = product ? effectiveDiscountPercent(product, catalogDiscount?.percentage, afterHoursUnlocked) : 0;
+  const discount = discountPercent ? { percentage: discountPercent } : undefined;
+  const finalPrice = product ? product.price * (1 - discountPercent / 100) : 0;
   useEffect(() => {
     if (!customer || !selectedVariant || !product) { setCrewQuote(null); return; }
     passCrewService.quoteCart(customer.id, [{ variantId: selectedVariant.id, quantity: 1, unitPrice: finalPrice }]).then((quote) => setCrewQuote(quote.source === 'crew' ? quote : null)).catch(() => setCrewQuote(null));

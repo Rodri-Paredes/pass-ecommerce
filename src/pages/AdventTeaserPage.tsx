@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, LockKeyhole } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { ADVENT_DAY_SEVEN_KEY, ADVENT_PROMO_EVENT, AFTER_HOURS_DROP_ID } from '../lib/adventAfterHours';
 import './AdventCalendarPage.css';
 
 const DAYS = Array.from({ length: 24 }, (_, index) => index + 1);
 const OPENED_DAY_FOUR_KEY = 'pass-advent-2026-day-04-opened';
 
-function wasDayFourOpened() {
+function wasOpened(key: string) {
   try {
-    return window.localStorage.getItem(OPENED_DAY_FOUR_KEY) === 'true';
+    return window.localStorage.getItem(key) === 'true';
   } catch {
     return false;
   }
@@ -27,8 +28,9 @@ function getAdventDay() {
 
 export default function AdventTeaserPage() {
   const [adventDay, setAdventDay] = useState(getAdventDay);
-  const [dayFourOpened, setDayFourOpened] = useState(wasDayFourOpened);
-  const [dayFourSpinning, setDayFourSpinning] = useState(false);
+  const [dayFourOpened, setDayFourOpened] = useState(() => wasOpened(OPENED_DAY_FOUR_KEY));
+  const [daySevenOpened, setDaySevenOpened] = useState(() => wasOpened(ADVENT_DAY_SEVEN_KEY));
+  const [spinningDay, setSpinningDay] = useState<number | null>(null);
   const revealTimer = useRef<number | null>(null);
   useEffect(() => {
     const timer = window.setInterval(() => setAdventDay(getAdventDay()), 30_000);
@@ -40,26 +42,35 @@ export default function AdventTeaserPage() {
   const doublePointsToday = adventDay === 4;
   const dayFourAvailable = adventDay >= 4;
   const doublePointsRevealed = dayFourAvailable && dayFourOpened;
+  const afterHoursToday = adventDay === 7;
+  const daySevenAvailable = adventDay >= 7;
+  const afterHoursRevealed = daySevenAvailable && daySevenOpened;
+  const featuredDay = daySevenAvailable ? 7 : 4;
+  const featuredOpened = featuredDay === 7 ? afterHoursRevealed : doublePointsRevealed;
+  const featuredAvailable = featuredDay === 7 ? daySevenAvailable : dayFourAvailable;
+  const featuredSpinning = spinningDay === featuredDay;
 
-  function revealDayFour() {
-    setDayFourOpened(true);
-    setDayFourSpinning(false);
+  function revealDay(day: 4 | 7) {
+    if (day === 4) setDayFourOpened(true);
+    else setDaySevenOpened(true);
+    setSpinningDay(null);
     revealTimer.current = null;
     try {
-      window.localStorage.setItem(OPENED_DAY_FOUR_KEY, 'true');
+      window.localStorage.setItem(day === 4 ? OPENED_DAY_FOUR_KEY : ADVENT_DAY_SEVEN_KEY, 'true');
+      if (day === 7) window.dispatchEvent(new Event(ADVENT_PROMO_EVENT));
     } catch {
       // La puerta sigue funcionando aunque el navegador no permita guardar el estado.
     }
   }
 
-  function openDayFour() {
-    if (!dayFourAvailable || dayFourOpened || dayFourSpinning) return;
+  function openDay(day: 4 | 7) {
+    if (adventDay < day || (day === 4 ? dayFourOpened : daySevenOpened) || spinningDay !== null) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      revealDayFour();
+      revealDay(day);
       return;
     }
-    setDayFourSpinning(true);
-    revealTimer.current = window.setTimeout(revealDayFour, 1050);
+    setSpinningDay(day);
+    revealTimer.current = window.setTimeout(() => revealDay(day), 1050);
   }
 
   return (
@@ -70,7 +81,21 @@ export default function AdventTeaserPage() {
             <Link to="/" className="advent-back"><ArrowLeft size={16} /> Volver a PASS</Link>
             <div className="advent-hero-main" aria-live="polite">
               <p className="advent-meta">PASS presenta / Diciembre 2026</p>
-              {doublePointsToday && !doublePointsRevealed ? (
+              {afterHoursToday && !afterHoursRevealed ? (
+                <>
+                  <h1>HOY SE ABRE<br /><span>LA 07.</span></h1>
+                  <p className="advent-lead">Hay una sorpresa para After Hours. Abre la puerta 07 para descubrirla.</p>
+                  <div className="advent-count"><strong>07</strong><span>de diciembre<br />una puerta por descubrir</span></div>
+                </>
+              ) : afterHoursToday && afterHoursRevealed ? (
+                <>
+                  <h1>AFTER HOURS<br /><span>−10% HOY.</span></h1>
+                  <p className="advent-lead">Solo hoy, 7 de diciembre: 10% de descuento en prendas After Hours. Ya se activó automáticamente en esta web para ti.</p>
+                  <div className="advent-code"><span>Puerta 07 / beneficio desbloqueado</span><strong>−10% ACTIVO</strong></div>
+                  <Link className="advent-points-link" to={`/drops/${AFTER_HOURS_DROP_ID}`}>Ver After Hours <ArrowUpRight size={17} /></Link>
+                  <p className="advent-promo-note">Verás el precio rebajado en las prendas After Hours y en el carrito. No afecta otros drops ni el ERP. Termina a medianoche, hora de Bolivia.</p>
+                </>
+              ) : doublePointsToday && !doublePointsRevealed ? (
                 <>
                   <h1>HOY SE ABRE<br /><span>LA 04.</span></h1>
                   <p className="advent-lead">La puerta de hoy ya está lista. Tócala para descubrir lo que PASS preparó para este 4 de diciembre.</p>
@@ -86,49 +111,53 @@ export default function AdventTeaserPage() {
               ) : (
                 <>
                   <h1>NO ABRAS<br /><span>ANTES</span><br />DE TIEMPO.</h1>
-                  <p className="advent-lead">{doublePointsRevealed ? 'La puerta 04 ya se abrió. Las próximas sorpresas siguen bajo llave.' : dayFourAvailable ? 'La puerta 04 ya puede abrirse. Las próximas sorpresas siguen bajo llave.' : 'Hay algo detrás de cada puerta. Por ahora, todas permanecen selladas. Pronto te contaremos cuándo se abren.'}</p>
+                  <p className="advent-lead">{afterHoursRevealed ? 'La puerta 07 ya se abrió. Su beneficio terminó; las próximas sorpresas siguen bajo llave.' : daySevenAvailable ? 'La puerta 07 ya puede abrirse. Las próximas sorpresas siguen bajo llave.' : doublePointsRevealed ? 'La puerta 04 ya se abrió. Las próximas sorpresas siguen bajo llave.' : dayFourAvailable ? 'La puerta 04 ya puede abrirse. Las próximas sorpresas siguen bajo llave.' : 'Hay algo detrás de cada puerta. Por ahora, todas permanecen selladas.'}</p>
                   <div className="advent-count"><strong>24</strong><span>puertas en el calendario<br />sin adelantos de lo que viene</span></div>
                 </>
               )}
             </div>
           </div>
-          <button type="button" className={`advent-feature advent-feature-teaser ${dayFourAvailable ? 'advent-feature-available' : ''} ${dayFourSpinning ? 'is-spinning' : ''} ${doublePointsRevealed ? 'advent-feature-double is-opening' : ''}`} onClick={openDayFour} disabled={!dayFourAvailable || dayFourSpinning || doublePointsRevealed} aria-label={dayFourSpinning ? 'Abriendo puerta 04 de Adviento' : doublePointsRevealed ? 'Puerta 04 abierta: puntos x2' : dayFourAvailable ? 'Abrir puerta 04 de Adviento' : 'Puerta 04 todavía cerrada'}>
+          <button type="button" className={`advent-feature advent-feature-teaser ${featuredAvailable ? 'advent-feature-available' : ''} ${featuredSpinning ? 'is-spinning' : ''} ${featuredOpened ? 'advent-feature-double is-opening' : ''} ${featuredDay === 7 ? 'advent-feature-after-hours' : ''}`} onClick={() => openDay(featuredDay)} disabled={!featuredAvailable || featuredSpinning || featuredOpened} aria-label={featuredSpinning ? `Abriendo puerta ${featuredDay} de Adviento` : featuredOpened ? `Puerta ${featuredDay} abierta` : featuredAvailable ? `Abrir puerta ${featuredDay} de Adviento` : `Puerta ${featuredDay} todavía cerrada`}>
             <span className="advent-feature-face">
               <span className="advent-feature-top">PASS / DICIEMBRE <span>2026</span></span>
-              <span className="advent-feature-number">{dayFourAvailable ? '04' : '?'}</span>
-              <span className="advent-feature-bottom"><span>{dayFourAvailable ? doublePointsRevealed ? 'PUERTA ABIERTA' : dayFourSpinning ? 'ABRIENDO...' : 'TOCA PARA ABRIR' : 'NO ABRIR TODAVÍA'}</span>{dayFourAvailable ? <ArrowUpRight size={22} /> : <LockKeyhole size={22} />}</span>
+              <span className="advent-feature-number">{featuredAvailable ? String(featuredDay).padStart(2, '0') : '?'}</span>
+              <span className="advent-feature-bottom"><span>{featuredAvailable ? featuredOpened ? 'PUERTA ABIERTA' : featuredSpinning ? 'ABRIENDO...' : 'TOCA PARA ABRIR' : 'NO ABRIR TODAVÍA'}</span>{featuredAvailable ? <ArrowUpRight size={22} /> : <LockKeyhole size={22} />}</span>
             </span>
-            <span className="advent-feature-behind">{doublePointsRevealed ? <><strong>x2</strong><small>{doublePointsToday ? 'PUNTOS HOY' : '04 DIC / FINALIZÓ'}</small></> : <>PASS<br />DICIEMBRE</>}</span>
+            <span className="advent-feature-behind">{featuredOpened ? featuredDay === 7 ? <><strong>−10%</strong><small>{afterHoursToday ? 'AFTER HOURS / HOY' : '07 DIC / FINALIZÓ'}</small></> : <><strong>x2</strong><small>{doublePointsToday ? 'PUNTOS HOY' : '04 DIC / FINALIZÓ'}</small></> : <>PASS<br />DICIEMBRE</>}</span>
           </button>
         </div>
-        <div className="advent-tape" aria-hidden="true">{doublePointsToday ? doublePointsRevealed ? '04 DICIEMBRE  —  PUNTOS X2  —  SOLO HOY  —  04 DICIEMBRE  —  PUNTOS X2  —  SOLO HOY' : '04 DICIEMBRE  —  UNA PUERTA POR ABRIR  —  04 DICIEMBRE  —  UNA PUERTA POR ABRIR' : 'PASS DICIEMBRE  —  24 PUERTAS  —  SIN SPOILERS  —  PASS DICIEMBRE  —  24 PUERTAS  —  SIN SPOILERS'}</div>
+        <div className="advent-tape" aria-hidden="true">{afterHoursToday ? afterHoursRevealed ? '07 DICIEMBRE  —  AFTER HOURS  —  SOLO HOY  —  07 DICIEMBRE  —  AFTER HOURS  —  SOLO HOY' : '07 DICIEMBRE  —  UNA PUERTA POR ABRIR  —  07 DICIEMBRE  —  UNA PUERTA POR ABRIR' : doublePointsToday ? doublePointsRevealed ? '04 DICIEMBRE  —  PUNTOS X2  —  SOLO HOY  —  04 DICIEMBRE  —  PUNTOS X2  —  SOLO HOY' : '04 DICIEMBRE  —  UNA PUERTA POR ABRIR  —  04 DICIEMBRE  —  UNA PUERTA POR ABRIR' : 'PASS DICIEMBRE  —  24 PUERTAS  —  SIN SPOILERS  —  PASS DICIEMBRE  —  24 PUERTAS  —  SIN SPOILERS'}</div>
       </section>
 
       <section className="advent-calendar pass-container" aria-labelledby="advent-calendar-title">
         <div className="advent-calendar-heading">
-          <div><p>El calendario de PASS</p><h2 id="advent-calendar-title">{doublePointsRevealed ? 'La 04 está abierta.' : dayFourAvailable ? 'La 04 te espera.' : 'Todavía bajo llave.'}</h2></div>
-          <p>{doublePointsRevealed && doublePointsToday ? 'Hoy tus compras vinculadas a PASS suman puntos x2. El regalo de bienvenida no se duplica.' : 'Las próximas puertas siguen cerradas. Cada beneficio se anuncia cuando llega su día.'}</p>
+          <div><p>El calendario de PASS</p><h2 id="advent-calendar-title">{afterHoursToday ? afterHoursRevealed ? 'La 07 está abierta.' : 'La 07 te espera.' : daySevenAvailable ? 'La 07 está abierta.' : doublePointsRevealed ? 'La 04 está abierta.' : dayFourAvailable ? 'La 04 te espera.' : 'Todavía bajo llave.'}</h2></div>
+          <p>{afterHoursToday && afterHoursRevealed ? 'El 10% se refleja automáticamente en los precios del drop y en tu carrito. Válido hasta medianoche, hora de Bolivia.' : doublePointsRevealed && doublePointsToday ? 'Hoy tus compras vinculadas a PASS suman puntos x2. El regalo de bienvenida no se duplica.' : 'Las próximas puertas siguen cerradas. Cada beneficio se anuncia cuando llega su día.'}</p>
         </div>
         <div className="advent-grid">
           {DAYS.map((day) => {
             const isDayFour = day === 4 && dayFourAvailable;
+            const isDaySeven = day === 7 && daySevenAvailable;
+            const isActive = isDayFour || isDaySeven;
+            const isOpened = isDayFour ? doublePointsRevealed : isDaySeven ? afterHoursRevealed : false;
+            const isSpinning = spinningDay === day;
             const face = <>
               <span className="advent-door-face">
-                <span className="advent-door-top">Dic {String(day).padStart(2, '0')}{isDayFour ? <ArrowUpRight size={15} /> : <LockKeyhole size={15} />}</span>
-                <span className="advent-door-number">{isDayFour && doublePointsRevealed ? 'x2' : String(day).padStart(2, '0')}</span>
-                <span className="advent-door-bottom">{isDayFour ? doublePointsRevealed ? doublePointsToday ? 'Puntos dobles hoy' : 'Finalizó' : dayFourSpinning ? 'Abriendo...' : 'Toca para abrir' : 'Sellada'}</span>
+                <span className="advent-door-top">Dic {String(day).padStart(2, '0')}{isActive ? <ArrowUpRight size={15} /> : <LockKeyhole size={15} />}</span>
+                <span className="advent-door-number">{isDayFour && isOpened ? 'x2' : isDaySeven && isOpened ? '−10%' : String(day).padStart(2, '0')}</span>
+                <span className="advent-door-bottom">{isActive ? isOpened ? day === adventDay ? day === 7 ? 'After Hours hoy' : 'Puntos dobles hoy' : 'Finalizó' : isSpinning ? 'Abriendo...' : 'Toca para abrir' : 'Sellada'}</span>
               </span>
-              {!isDayFour && <span className="advent-door-seal" aria-hidden="true">PASS / NO ABRIR</span>}
+              {!isActive && <span className="advent-door-seal" aria-hidden="true">PASS / NO ABRIR</span>}
             </>;
-            const className = `advent-door advent-door-teaser ${isDayFour ? 'advent-door-active' : ''} ${isDayFour && dayFourSpinning ? 'is-spinning' : ''} ${isDayFour && doublePointsRevealed ? 'advent-door-double' : ''}`;
-            return isDayFour ? (
-              <button key={day} type="button" className={className} onClick={openDayFour} disabled={dayFourSpinning || doublePointsRevealed} aria-label={dayFourSpinning ? 'Abriendo puerta 4 de Adviento' : doublePointsRevealed ? `Puerta 4, puntos x2 ${doublePointsToday ? 'hoy' : 'finalizados'}` : 'Abrir puerta 4 de Adviento'}>{face}</button>
+            const className = `advent-door advent-door-teaser ${isActive ? 'advent-door-active' : ''} ${isSpinning ? 'is-spinning' : ''} ${isOpened ? 'advent-door-double' : ''} ${isDaySeven ? 'advent-door-after-hours' : ''}`;
+            return isActive ? (
+              <button key={day} type="button" className={className} onClick={() => openDay(day as 4 | 7)} disabled={isSpinning || isOpened} aria-label={isSpinning ? `Abriendo puerta ${day} de Adviento` : isOpened ? `Puerta ${day} abierta` : `Abrir puerta ${day} de Adviento`}>{face}</button>
             ) : (
               <div key={day} className={className} aria-label={`Puerta ${day}, sellada`}>{face}</div>
             );
           })}
         </div>
-        <p className="advent-preview-note">{doublePointsRevealed && doublePointsToday ? 'Puntos x2 solo en compras de hoy asociadas a una cuenta PASS. Las otras puertas no revelan sus beneficios todavía.' : 'Toca la puerta 04 para descubrirla. Las promociones de las próximas puertas aún no están anunciadas.'}</p>
+        <p className="advent-preview-note">{afterHoursToday ? afterHoursRevealed ? 'Descuento automático solo hoy en prendas After Hours. Las próximas puertas siguen selladas.' : 'Toca la puerta 07 para descubrir su sorpresa. Las próximas puertas siguen selladas.' : doublePointsRevealed && doublePointsToday ? 'Puntos x2 solo en compras de hoy asociadas a una cuenta PASS. Las otras puertas no revelan sus beneficios todavía.' : 'Las promociones de las próximas puertas aún no están anunciadas.'}</p>
       </section>
     </div>
   );
