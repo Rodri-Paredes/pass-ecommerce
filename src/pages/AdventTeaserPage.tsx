@@ -105,7 +105,7 @@ export default function AdventTeaserPage() {
           <div className="advent-celebration-backdrop" />
           <div className={`advent-celebration-card ${spinningDay !== null ? 'is-spinning' : 'is-revealed'}`}>
             <small>PASS / ADVIENTO</small>
-            <strong>{spinningDay !== null ? String(spinningDay).padStart(2, '0') : celebrationDay === 9 ? '+50%' : celebrationDay === 8 ? '−20%' : celebrationDay === 7 ? '−10%' : 'x2'}</strong>
+            <strong style={celebrationDay === 9 && spinningDay === null ? { fontSize: 'clamp(2.5rem,9vw,4rem)', lineHeight: 1, letterSpacing: 0 } : undefined}>{spinningDay !== null ? String(spinningDay).padStart(2, '0') : celebrationDay === 9 ? <>PUNTOS<br />EXTRA</> : celebrationDay === 8 ? '−20%' : celebrationDay === 7 ? '−10%' : 'x2'}</strong>
             <span>{spinningDay !== null ? 'ABRIENDO TU SORPRESA…' : celebrationDay === 9 ? extraPointsToday ? 'PUNTOS EXTRA / HOY' : '09 DIC / FINALIZÓ' : celebrationDay === 8 ? afternoonToday ? 'AFTERNOON 726 / HOY' : '08 DIC / FINALIZÓ' : celebrationDay === 7 ? afterHoursToday ? 'AFTER HOURS / HOY' : '07 DIC / FINALIZÓ' : doublePointsToday ? 'PUNTOS DOBLES / HOY' : '04 DIC / FINALIZÓ'}</span>
           </div>
           {celebrationDay !== null && <div className="advent-confetti" aria-hidden="true">{Array.from({ length: 48 }, (_, index) => <i key={index} style={{ '--confetti-x': `${(index * 37 % 100) - 50}vw`, '--confetti-y': `${(index * 23 % 70) - 45}vh`, '--confetti-rotation': `${index * 137}deg`, '--confetti-color': ['#f0cb75', '#c91834', '#ffffff', '#42bba0'][index % 4], '--confetti-delay': `${index % 6 * 35}ms` } as CSSProperties} />)}</div>}
@@ -121,10 +121,10 @@ export default function AdventTeaserPage() {
                 <>
                   {extraPointsRevealed ? <>
                     <h1>TU COMPRA<br /><span>SUMA MÁS.</span></h1>
-                    <p className="advent-lead">Gana 50% de puntos extra según tu compra. Cada compra vinculada a tu cuenta PASS suma más puntos, sin compra mínima.</p>
-                    <div className="advent-code"><span>Puerta 09 / beneficio desbloqueado</span><strong>+50% EN PUNTOS</strong></div>
+                    <p className="advent-lead">Gana puntos extra según tu compra. Cada compra vinculada a tu cuenta PASS suma más puntos, sin compra mínima.</p>
+                    <div className="advent-code"><span>Puerta 09 / beneficio desbloqueado</span><strong>PUNTOS EXTRA</strong></div>
                     <Link className="advent-points-link" to="/account">Ver mis puntos <ArrowUpRight size={17} /></Link>
-                    <p className="advent-promo-note">Beneficio del 9 de diciembre, hasta medianoche, hora de Bolivia. Se aplica a los puntos de tus compras; el bono de bienvenida no se multiplica.</p>
+                    <p className="advent-promo-note">Obtén un 50% adicional sobre los puntos de tu compra. Válido el 9 de diciembre hasta medianoche, hora de Bolivia; el bono de bienvenida no se multiplica.</p>
                   </> : <>
                     <h1>HOY SE ABRE<br /><span>LA 09.</span></h1>
                     <p className="advent-lead">Tu próxima compra tiene una sorpresa. Abre la puerta 09 para descubrirla.</p>
@@ -187,7 +187,7 @@ export default function AdventTeaserPage() {
               <span className="advent-feature-number">{featuredAvailable ? String(featuredDay).padStart(2, '0') : '?'}</span>
               <span className="advent-feature-bottom"><span>{featuredAvailable ? featuredOpened ? 'PUERTA ABIERTA' : featuredSpinning ? 'ABRIENDO...' : 'TOCA PARA ABRIR' : 'NO ABRIR TODAVÍA'}</span>{featuredAvailable ? <ArrowUpRight size={22} /> : <LockKeyhole size={22} />}</span>
             </span>
-            <span className="advent-feature-behind">{featuredOpened ? featuredDay === 9 ? <><strong>+50%</strong><small>{extraPointsToday ? 'PUNTOS EXTRA / HOY' : '09 DIC / FINALIZÓ'}</small></> : featuredDay === 8 ? <><strong>−20%</strong><small>{afternoonToday ? 'AFTERNOON 726 / HOY' : '08 DIC / FINALIZÓ'}</small></> : featuredDay === 7 ? <><strong>−10%</strong><small>{afterHoursToday ? 'AFTER HOURS / HOY' : '07 DIC / FINALIZÓ'}</small></> : <><strong>x2</strong><small>{doublePointsToday ? 'PUNTOS HOY' : '04 DIC / FINALIZÓ'}</small></> : <>PASS<br />DICIEMBRE</>}</span>
+            <span className="advent-feature-behind">{featuredOpened ? featuredDay === 9 ? <><strong style={{ fontSize: 'clamp(3rem,8vw,6rem)', lineHeight: 1, letterSpacing: 0 }}>PUNTOS<br />EXTRA</strong><small>{extraPointsToday ? 'PUNTOS EXTRA / HOY' : '09 DIC / FINALIZÓ'}</small></> : featuredDay === 8 ? <><strong>−20%</strong><small>{afternoonToday ? 'AFTERNOON 726 / HOY' : '08 DIC / FINALIZÓ'}</small></> : featuredDay === 7 ? <><strong>−10%</strong><small>{afterHoursToday ? 'AFTER HOURS / HOY' : '07 DIC / FINALIZÓ'}</small></> : <><strong>x2</strong><small>{doublePointsToday ? 'PUNTOS HOY' : '04 DIC / FINALIZÓ'}</small></> : <>PASS<br />DICIEMBRE</>}</span>
           </button>
         </div>
         <div className="advent-tape" aria-hidden="true">{extraPointsToday ? extraPointsRevealed ? '09 DICIEMBRE  —  PUNTOS EXTRA  —  SEGÚN TU COMPRA' : '09 DICIEMBRE  —  UNA PUERTA POR ABRIR' : afternoonToday ? afternoonRevealed ? '08 DICIEMBRE  —  AFTERNOON 726  —  SOLO HOY' : '08 DICIEMBRE  —  UNA PUERTA POR ABRIR' : afterHoursToday ? afterHoursRevealed ? '07 DICIEMBRE  —  AFTER HOURS  —  SOLO HOY  —  07 DICIEMBRE  —  AFTER HOURS  —  SOLO HOY' : '07 DICIEMBRE  —  UNA PUERTA POR ABRIR  —  07 DICIEMBRE  —  UNA PUERTA POR ABRIR' : doublePointsToday ? doublePointsRevealed ? '04 DICIEMBRE  —  PUNTOS X2  —  SOLO HOY  —  04 DICIEMBRE  —  PUNTOS X2  —  SOLO HOY' : '04 DICIEMBRE  —  UNA PUERTA POR ABRIR  —  04 DICIEMBRE  —  UNA PUERTA POR ABRIR' : 'PASS DICIEMBRE  —  24 PUERTAS  —  SIN SPOILERS  —  PASS DICIEMBRE  —  24 PUERTAS  —  SIN SPOILERS'}</div>
@@ -196,7 +196,7 @@ export default function AdventTeaserPage() {
       <section className="advent-calendar pass-container" aria-labelledby="advent-calendar-title">
         <div className="advent-calendar-heading">
           <div><p>El calendario de PASS</p><h2 id="advent-calendar-title">{dayNineAvailable ? extraPointsRevealed ? 'La 09 está abierta.' : 'La 09 te espera.' : dayEightAvailable ? afternoonRevealed ? 'La 08 está abierta.' : 'La 08 te espera.' : afterHoursToday ? afterHoursRevealed ? 'La 07 está abierta.' : 'La 07 te espera.' : daySevenAvailable ? 'La 07 está abierta.' : doublePointsRevealed ? 'La 04 está abierta.' : dayFourAvailable ? 'La 04 te espera.' : 'Todavía bajo llave.'}</h2></div>
-          <p>{extraPointsToday && extraPointsRevealed ? 'Hoy ganas 50% de puntos extra según tu compra, sin compra mínima. Vincula tu compra a tu cuenta PASS.' : afternoonToday && afternoonRevealed ? 'El 20% se refleja automáticamente en los precios de Afternoon 726 y en tu carrito. Válido hasta medianoche, hora de Bolivia.' : afterHoursToday && afterHoursRevealed ? 'El 10% se refleja automáticamente en los precios del drop y en tu carrito. Válido hasta medianoche, hora de Bolivia.' : doublePointsRevealed && doublePointsToday ? 'Hoy tus compras vinculadas a PASS suman puntos x2. El regalo de bienvenida no se duplica.' : 'Las próximas puertas siguen cerradas. Cada beneficio se anuncia cuando llega su día.'}</p>
+          <p>{extraPointsToday && extraPointsRevealed ? 'Hoy ganas puntos extra según tu compra, sin compra mínima. Vincula tu compra a tu cuenta PASS.' : afternoonToday && afternoonRevealed ? 'El 20% se refleja automáticamente en los precios de Afternoon 726 y en tu carrito. Válido hasta medianoche, hora de Bolivia.' : afterHoursToday && afterHoursRevealed ? 'El 10% se refleja automáticamente en los precios del drop y en tu carrito. Válido hasta medianoche, hora de Bolivia.' : doublePointsRevealed && doublePointsToday ? 'Hoy tus compras vinculadas a PASS suman puntos x2. El regalo de bienvenida no se duplica.' : 'Las próximas puertas siguen cerradas. Cada beneficio se anuncia cuando llega su día.'}</p>
         </div>
         <div className="advent-grid">
           {DAYS.map((day) => {
@@ -210,7 +210,7 @@ export default function AdventTeaserPage() {
             const face = <>
               <span className="advent-door-face">
                 <span className="advent-door-top">Dic {String(day).padStart(2, '0')}{isActive ? <ArrowUpRight size={15} /> : <LockKeyhole size={15} />}</span>
-                <span className="advent-door-number">{isDayFour && isOpened ? 'x2' : isDaySeven && isOpened ? '−10%' : isDayEight && isOpened ? '−20%' : isDayNine && isOpened ? '+50%' : String(day).padStart(2, '0')}</span>
+                <span className="advent-door-number" style={isDayNine && isOpened ? { fontSize: 'clamp(1.5rem,3vw,2.6rem)', lineHeight: 1, letterSpacing: 0 } : undefined}>{isDayFour && isOpened ? 'x2' : isDaySeven && isOpened ? '−10%' : isDayEight && isOpened ? '−20%' : isDayNine && isOpened ? <>PUNTOS<br />EXTRA</> : String(day).padStart(2, '0')}</span>
                 <span className="advent-door-bottom">{isActive ? isOpened ? day === adventDay ? day === 9 ? 'Puntos extra hoy' : day === 8 ? 'Afternoon 726 hoy' : day === 7 ? 'After Hours hoy' : 'Puntos dobles hoy' : 'Finalizó' : isSpinning ? 'Abriendo...' : 'Toca para abrir' : 'Sellada'}</span>
               </span>
               {!isActive && <span className="advent-door-seal" aria-hidden="true">PASS / NO ABRIR</span>}
