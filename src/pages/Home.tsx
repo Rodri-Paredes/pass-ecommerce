@@ -59,6 +59,18 @@ export default function Home() {
         </Link>
       </section>
 
+      <section className="bg-[#111] py-14 text-white sm:py-20" aria-labelledby="gift-card-home-title">
+        <div className="pass-container grid items-center gap-9 md:grid-cols-2 md:gap-14">
+          <div className="order-2 md:order-1">
+            <p className="text-[10px] font-bold uppercase tracking-[.26em] text-[#d5aea8]">El regalo perfecto · PASS</p>
+            <h2 id="gift-card-home-title" className="mt-4 text-5xl font-black uppercase leading-[.88] tracking-[-.06em] sm:text-6xl">¿No sabes<br />qué regalar?</h2>
+            <p className="mt-5 max-w-md text-sm leading-6 text-white/65">Regala una PASS Gift Card y deja que elijan su próximo look. Tú eliges el monto y escribes el mensaje.</p>
+            <Link to="/gift-card" className="group mt-7 inline-flex h-12 items-center gap-4 bg-white px-6 text-[10px] font-bold uppercase tracking-[.18em] text-black">Ver gift card <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>
+          </div>
+          <Link to="/gift-card" aria-label="Conocer la PASS Gift Card" className="order-1 overflow-hidden bg-black md:order-2"><img src="/assets/pass-gift-card-navidad.webp" alt="PASS Gift Card con cinta roja" loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-500 hover:scale-[1.03]" /></Link>
+        </div>
+      </section>
+
       <section className="pass-container py-16 sm:py-24">
         <div className="mb-8 flex items-end justify-between border-b border-black pb-4"><div><p className="pass-kicker">Lo último</p><h2 className="pass-heading mt-2 text-3xl sm:text-5xl">New arrivals{CHRISTMAS_MODE && <ChristmasSectionStar />}</h2></div><Link to="/shop?sort=newest" className="pass-link hidden text-[10px] font-bold uppercase tracking-[0.18em] sm:block">Ver todo →</Link></div>
         <div className="grid grid-cols-2 gap-x-3 gap-y-10 md:grid-cols-4 md:gap-x-5">{newArrivals.map((product, index) => <ProductCard key={product.id} product={product} index={index} />)}</div>
