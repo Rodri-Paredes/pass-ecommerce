@@ -1,5 +1,6 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Loader2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
 import { useCachedQuery } from '../../hooks/useCachedQuery';
 import { useBranchStore } from '../../store/branchStore';
@@ -60,14 +61,20 @@ const ProductGrid = memo(function ProductGrid({ category, dropId, searchQuery, f
     return () => observer.disconnect();
   }, [visible, products.length]);
 
-  if (isLoading) return <ProductGridSkeleton />;
-  if (!products.length) return <div className="grid min-h-[40vh] place-items-center border-y border-black/10 text-center"><div><p className="text-lg font-bold uppercase">No encontramos productos</p><p className="mt-2 text-sm text-black/50">Prueba quitando algunos filtros.</p></div></div>;
+  const showGiftCard = !category && !dropId && (!searchQuery || 'pass gift card tarjeta regalo'.includes(searchQuery.trim().toLowerCase())) && (!filters || (!filters.sizes.length && !filters.colors.length && !filters.fits.length && !filters.styles.length && filters.price.min === 0 && filters.price.max === 10000)) && sortBy === 'newest';
 
-  return <><div className="grid grid-cols-2 gap-x-3 gap-y-10 md:grid-cols-3 md:gap-x-5 lg:grid-cols-4">{products.slice(0, visible).map((product, index) => <ProductCard key={product.id} product={product} index={index} />)}</div>{visible < products.length && <div ref={loadMoreRef} className="grid h-32 place-items-center" aria-live="polite"><div className="flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-black/45"><Loader2 className="h-4 w-4 animate-spin" /> Cargando productos</div></div>}</>;
+  if (isLoading) return <ProductGridSkeleton />;
+  if (!products.length && !showGiftCard) return <div className="grid min-h-[40vh] place-items-center border-y border-black/10 text-center"><div><p className="text-lg font-bold uppercase">No encontramos productos</p><p className="mt-2 text-sm text-black/50">Prueba quitando algunos filtros.</p></div></div>;
+
+  return <><div className="grid grid-cols-2 gap-x-3 gap-y-10 md:grid-cols-3 md:gap-x-5 lg:grid-cols-4">{showGiftCard && <GiftCardProduct />}{products.slice(0, visible).map((product, index) => <ProductCard key={product.id} product={product} index={index} />)}</div>{visible < products.length && <div ref={loadMoreRef} className="grid h-32 place-items-center" aria-live="polite"><div className="flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-black/45"><Loader2 className="h-4 w-4 animate-spin" /> Cargando productos</div></div>}</>;
 });
 
 export default ProductGrid;
 
 function ProductGridSkeleton() {
   return <div className="grid grid-cols-2 gap-x-3 gap-y-10 md:grid-cols-3 md:gap-x-5 lg:grid-cols-4" aria-label="Cargando productos">{Array.from({ length: 8 }, (_, index) => <div key={index} className="animate-pulse"><div className="aspect-[3/4] bg-black/[0.06]" /><div className="mt-3 h-3 w-4/5 bg-black/[0.08]" /><div className="mt-2 h-3 w-1/3 bg-black/[0.06]" /></div>)}</div>;
+}
+
+function GiftCardProduct() {
+  return <article className="group min-w-0"><Link to="/gift-card" className="block" aria-label="PASS Gift Card, elegir monto"><div className="relative aspect-[3/4] overflow-hidden bg-[#f2f2f2]"><img src="/assets/pass-gift-card-navidad.webp" alt="PASS Gift Card con cinta roja" loading="lazy" className="h-full w-full object-cover transition duration-500 md:group-hover:scale-[1.02]" /><span className="absolute left-2 top-2 bg-white px-2 py-1 text-[8px] font-bold uppercase tracking-[0.14em] text-black sm:left-3 sm:top-3">Gift Card</span></div><div className="pt-3"><h3 className="text-xs font-semibold uppercase tracking-[0.04em] sm:text-sm">PASS Gift Card</h3><p className="mt-1 text-xs font-medium">Elige el monto</p></div></Link></article>;
 }
