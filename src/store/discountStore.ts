@@ -5,6 +5,7 @@ import type { Discount } from '../types';
 // Actualiza los precios al terminar la campaña de Adviento, incluso si el carrito sigue abierto.
 const ADVENT_EXPIRY = Date.parse('2026-12-23T04:00:00Z');
 let adventExpiryTimer: ReturnType<typeof setTimeout> | null = null;
+let refreshOnFocusBound = false;
 
 interface DiscountStore {
   discounts: Discount[];
@@ -58,6 +59,11 @@ export const useDiscountStore = create<DiscountStore>((set, get) => ({
         activeDiscountsMap: newMap, 
         isLoading: false 
       });
+      if (typeof window !== 'undefined' && !refreshOnFocusBound) {
+        refreshOnFocusBound = true;
+        window.addEventListener('focus', () => { void get().refreshDiscounts(); });
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) void get().refreshDiscounts(); });
+      }
       const delay = ADVENT_EXPIRY - Date.now() + 1000;
       if (adventExpiryTimer === null && delay > 0 && delay < 2147483647) {
         adventExpiryTimer = setTimeout(() => {
