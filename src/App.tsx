@@ -26,6 +26,7 @@ import ActivateAccountPage from './pages/account/ActivateAccountPage';
 import SignupPage from './pages/account/SignupPage';
 import AccountPage from './pages/account/AccountPage';
 import PassCrewLandingPage from './pages/PassCrewLandingPage';
+import GiftCardPage from './pages/GiftCardPage';
 import PassCrewRequestPage from './pages/PassCrewRequestPage';
 import PassCrewStatusPage from './pages/PassCrewStatusPage';
 import RewardsCatalogPage from './pages/RewardsCatalogPage';
@@ -99,6 +100,7 @@ function App() {
               <Route path="/favorites" element={<FavoritesPage />} />
               <Route path="/adviento" element={ADVENT_TEASER_MODE ? <AdventTeaserPage /> : <AdventCalendarPage />} />
               <Route path="/pass-friday" element={<Navigate replace to="/shop" />} />
+              <Route path="/gift-card" element={<GiftCardPage />} />
               <Route path="/pass-crew" element={<PassCrewLandingPage />} />
               <Route path="/pass-crew/recompensas" element={<RewardsCatalogPage />} />
               <Route path="/pass-crew/join" element={<ProtectedRoute><PassCrewRequestPage /></ProtectedRoute>} />

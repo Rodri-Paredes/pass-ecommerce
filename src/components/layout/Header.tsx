@@ -14,7 +14,7 @@ import { ChristmasLights, ChristmasLogoHat } from '../seasonal/ChristmasDecorati
 
 export default function Header() {
   const location = useLocation();
-  const dark = location.pathname.startsWith('/pass-crew') || location.pathname === '/account';
+  const dark = location.pathname.startsWith('/pass-crew') || location.pathname === '/account' || location.pathname === '/gift-card';
   const [branches, setBranches] = useState<Branch[]>([]);
   const [branchMenuOpen, setBranchMenuOpen] = useState(false);
   const [branchModalOpen, setBranchModalOpen] = useState(false);
@@ -59,7 +59,7 @@ export default function Header() {
                 <span className="px-3 text-[11px] font-extrabold uppercase tracking-[0.11em]">Adviento</span>
               </Link>
             )}
-            <Link className="pass-link text-[11px] font-semibold uppercase tracking-[0.15em] text-champagne" to="/pass-crew">PASS Crew</Link>
+            <Link className="pass-link text-[11px] font-semibold uppercase tracking-[0.15em] text-champagne" to="/pass-crew">PASS Crew</Link><Link className="pass-link text-[11px] font-semibold uppercase tracking-[0.15em]" to="/gift-card">Gift Card</Link>
           </nav>
           <button type="button" onClick={() => setMobileNavOpen(true)} className="justify-self-start p-2 lg:hidden" aria-label="Abrir menú"><Menu className="h-5 w-5" /></button>
           <Link to="/" className="christmas-logo-link text-[24px] font-black leading-none tracking-[-0.07em] sm:text-[28px]" aria-label="PASS Clothing, inicio">PASS{CHRISTMAS_MODE && <ChristmasLogoHat />}</Link>
