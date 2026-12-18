@@ -2,6 +2,10 @@ import { create } from 'zustand';
 import { supabase } from '../lib/supabase';
 import type { Discount } from '../types';
 
+// Actualiza los precios al terminar la campaña de Adviento, incluso si el carrito sigue abierto.
+const ADVENT_EXPIRY = Date.parse('2026-12-23T04:00:00Z');
+let adventExpiryTimer: ReturnType<typeof setTimeout> | null = null;
+
 interface DiscountStore {
   discounts: Discount[];
   activeDiscountsMap: Map<string, {
@@ -54,6 +58,14 @@ export const useDiscountStore = create<DiscountStore>((set, get) => ({
         activeDiscountsMap: newMap, 
         isLoading: false 
       });
+      const delay = ADVENT_EXPIRY - Date.now() + 1000;
+      if (adventExpiryTimer === null && delay > 0 && delay < 2147483647) {
+        adventExpiryTimer = setTimeout(() => {
+          adventExpiryTimer = null;
+          void get().refreshDiscounts();
+        }, delay);
+      }
+
     } catch (error) {
       console.error('Error loading active discounts:', error);
       set({ 
