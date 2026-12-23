@@ -20,6 +20,14 @@ const CATEGORY_STYLES = [
 ];
 
 export default function Home() {
+  const [showArchivePromo, setShowArchivePromo] = useState(() => Date.now() < Date.parse('2026-12-31T04:00:00Z'));
+  useEffect(() => {
+    const remaining = Date.parse('2026-12-31T04:00:00Z') - Date.now();
+    if (remaining <= 0) { setShowArchivePromo(false); return; }
+    const timer = window.setTimeout(() => setShowArchivePromo(false), remaining);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   const [latestDrop, setLatestDrop] = useState<Drop | null>(null);
   const [newArrivals, setNewArrivals] = useState<ProductWithVariants[]>([]);
 
@@ -37,6 +45,7 @@ export default function Home() {
 
   return (
     <div className="bg-white">
+      {showArchivePromo && <section className="bg-[#8b152b] text-white" aria-label="Promoción de prendas antiguas"><div className="pass-container flex flex-col gap-5 py-7 sm:flex-row sm:items-center sm:justify-between sm:py-8"><div><p className="text-[10px] font-bold uppercase tracking-[.23em] text-white/75">PASS OFF · Hasta el 30 de diciembre</p><h2 className="mt-2 text-3xl font-black uppercase leading-none tracking-[-.04em] sm:text-5xl">30% OFF</h2><p className="mt-2 max-w-xl text-sm text-white/90">En hoodies, buzos y poleras seleccionados de drops anteriores a HEAVY WEIGHT EDITION.</p></div><Link to="/pass-off" className="inline-flex w-fit shrink-0 items-center gap-3 bg-white px-6 py-4 text-[10px] font-bold uppercase tracking-[.16em] text-black">Ver prendas en oferta <ArrowRight className="h-4 w-4" /></Link></div></section>}
       <section className="relative min-h-[calc(100svh-96px)] overflow-hidden bg-black sm:min-h-[calc(100svh-100px)]">
         <img src={optimizeImageUrl(HERO, { width: 1800, quality: 84 })} alt="PASS Clothing" className="absolute inset-0 h-full w-full object-cover object-[center_18%]" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/5 to-black/10" />
